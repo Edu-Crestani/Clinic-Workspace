@@ -1,4 +1,4 @@
-const CACHE = 'consultorio-v3';
+const CACHE = 'clinic-hub-v1';
 const ARQUIVOS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', function(e){

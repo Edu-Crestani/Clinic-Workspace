@@ -1,7 +1,7 @@
 {
-  "name": "Consultório",
-  "short_name": "Consultório",
-  "description": "Agenda e pacientes do consultório",
+  "name": "Clinic Hub",
+  "short_name": "Clinic Hub",
+  "description": "Agenda e pacientes da Clinic Hub",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

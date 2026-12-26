@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
-  <title>Consultório · Área da profissional</title>
+  <title>Clinic Hub · Área da profissional</title>
   <link rel="manifest" href="manifest.json">
   <meta id="meta-theme-color" name="theme-color" content="#FFFFFF">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Consultório">
+  <meta name="apple-mobile-web-app-title" content="Clinic Hub">
   <meta id="meta-apple-status-bar" name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -1030,7 +1030,7 @@
 
     .auth-marca strong {
       font-family: var(--fonte-titulo);
-      font-size: 26px;
+      font-size: 36px;
       font-weight: 600
     }
 
@@ -1203,10 +1203,13 @@
     .titulo-app {
       font-family: "Montserrat", system-ui, sans-serif;
       font-weight: 900;
-      font-size: 21px;
+      font-size: 27px;
       letter-spacing: .06em;
       text-transform: uppercase;
-      color: var(--texto)
+      color: var(--texto);
+      display: inline-block;
+      transform: scale(1, 1.2);
+      transform-origin: left bottom
     }
 
     .lupa {
@@ -1607,7 +1610,7 @@
   <div id="auth" class="auth" hidden>
     <div class="auth-card">
       <div class="auth-marca"><span class="marca" id="atalho-teste" role="button" tabindex="0"
-          aria-label="Entrar no modo de teste" title="Entrar no modo de teste"></span><strong>Consultório</strong></div>
+          aria-label="Entrar no modo de teste" title="Entrar no modo de teste"></span><strong>Clinic Hub</strong></div>
 
       <h2 id="auth-titulo">Entrar</h2>
       <p class="sub" id="auth-sub">Use seu e-mail e sua senha para acessar seus pacientes.</p>
@@ -1688,7 +1691,7 @@
     </aside>
 
     <header class="topo-app">
-      <strong class="titulo-app">Consultório</strong>
+      <strong class="titulo-app">Clinic Hub</strong>
       <button type="button" class="lupa" data-act="lupa-abrir" id="lupa" aria-label="Pesquisar pacientes"
         aria-expanded="false" aria-controls="busca-painel">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
