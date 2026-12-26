@@ -21,7 +21,15 @@
     href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Montserrat:wght@700;800;900&family=Nunito:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <style>
+  <script>
+  try {
+    if (localStorage.getItem('consultorio-tema') === 'escuro') {
+      document.documentElement.classList.add('escuro');
+      document.documentElement.style.background = '#262624';
+    }
+  } catch (e) { }
+</script>
+<style>
     :root {
       --branco: #FFFFFF;
       --branco-hover: rgba(0, 0, 0, .025);
@@ -60,6 +68,15 @@
     html {
       background: #FFFFFF;
       color-scheme: light
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--branco);
+      z-index: -1;
+      pointer-events: none
     }
 
     html.escuro {
@@ -2048,6 +2065,7 @@
       function aplicarTema(escuro) {
         document.body.classList.toggle('escuro', escuro);
         document.documentElement.classList.toggle('escuro', escuro);
+        document.documentElement.style.background = escuro ? '#262624' : '#FFFFFF';
 
         document.documentElement.style.colorScheme =
           escuro ? 'dark' : 'light';
