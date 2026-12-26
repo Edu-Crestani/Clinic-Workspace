@@ -1430,7 +1430,8 @@ aside{display:none}
     $('auth').hidden=true;$('app').hidden=false;
     renderTudo();go('inicio');
   }
-  $('btn-demo').addEventListener('click',entrarDemo);
+  var botaoDemo = $('btn-demo');
+  if (botaoDemo) botaoDemo.addEventListener('click', entrarDemo);
 
   if(!CONFIG_OK){
     $('auth').hidden=false;
