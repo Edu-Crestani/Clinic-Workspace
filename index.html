@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
 <title>Consultório · Área da profissional</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FFFFFF">
+<meta id="meta-theme-color" name="theme-color" content="#FFFFFF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Consultório">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta id="meta-apple-status-bar" name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,7 +205,7 @@ body.escuro .modal-fundo{background:rgba(0,0,0,.5)}
 .auth-card{width:100%;max-width:400px;margin:auto}
 .auth-marca{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .auth-marca strong{font-family:var(--fonte-titulo);font-size:26px;font-weight:600}
-.marca{width:16px;height:16px;border-radius:50%;background:var(--verde);border:2px solid var(--dourado);display:inline-block;flex:none;padding:0;appearance:none;-webkit-appearance:none;cursor:pointer}
+.marca{width:16px;height:16px;border-radius:50%;background:var(--verde);border:2px solid var(--dourado);display:inline-block;flex:none}
 .auth h2{font-size:22px;margin:0 0 4px}
 .aceite{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:0 0 14px}
 .aceite input{margin-top:4px;width:18px;height:18px;accent-color:var(--verde-forte)}
@@ -301,7 +301,7 @@ aside{display:none}
 <!-- ============ LOGIN ============ -->
 <div id="auth" class="auth" hidden>
   <div class="auth-card">
-    <div class="auth-marca"><button type="button" class="marca" id="btn-demo" aria-label="Entrar em modo de teste sem login" title="Entrar em modo de teste sem login"></button><strong>Consultório</strong></div>
+    <div class="auth-marca"><span class="marca"></span><strong>Consultório</strong></div>
 
     <h2 id="auth-titulo">Entrar</h2>
     <p class="sub" id="auth-sub">Use seu e-mail e sua senha para acessar seus pacientes.</p>
@@ -694,6 +694,13 @@ aside{display:none}
   function aplicarTema(escuro){
     document.body.classList.toggle('escuro',escuro);
     $('tema-switch').checked=escuro;
+
+    /* Mantém as barras do celular combinando com o tema do aplicativo. */
+    var metaTema=document.querySelector('meta[name="theme-color"]');
+    if(metaTema)metaTema.setAttribute('content',escuro?'#262624':'#FFFFFF');
+    var metaApple=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if(metaApple)metaApple.setAttribute('content',escuro?'black-translucent':'default');
+
     try{localStorage.setItem('consultorio-tema',escuro?'escuro':'claro');}catch(e){}
   }
   $('tema-switch').addEventListener('change',function(){aplicarTema(this.checked);});
@@ -824,7 +831,7 @@ aside{display:none}
   var TIPOS=['Fisioterapia','Acupuntura','Laserterapia'];
   function tiposHtml(sel,id){
     sel=(sel||'').toLowerCase();
-    return '<div class="campo" style="margin-bottom:6px">Tipo de atendimento</div><div class="tipos" id="'+id+'">'+
+    return '<div class="campo" style="margin-bottom:6px">Tipo de atendimento (pode marcar mais de um)</div><div class="tipos" id="'+id+'">'+
       TIPOS.map(function(t){
         var on=sel.indexOf(t.slice(0,4).toLowerCase())>=0;
         return '<label class="tipo-chip"><input type="checkbox" value="'+t+'"'+(on?' checked':'')+'><span>'+t+'</span></label>';
@@ -1237,8 +1244,6 @@ aside{display:none}
     if(t.dataset.act!=='pac-menu' && !t.closest('.more'))closeMenus();
     if(t.tagName==='A'&&t.target==='_blank')return;
     if(t.tagName==='A')return;
-    // Permite que o clique no label altere normalmente o checkbox do tipo.
-    if(t.dataset.act==='modal-fundo' && e.target.closest('.tipo-chip'))return;
     e.preventDefault();
     if(t.closest('aside'))t.blur();
     act(t.dataset.act,t,e);
@@ -1432,8 +1437,7 @@ aside{display:none}
     $('auth').hidden=true;$('app').hidden=false;
     renderTudo();go('inicio');
   }
-  var botaoDemo = $('btn-demo');
-  if (botaoDemo) botaoDemo.addEventListener('click', entrarDemo);
+  $('btn-demo').addEventListener('click',entrarDemo);
 
   if(!CONFIG_OK){
     $('auth').hidden=false;
