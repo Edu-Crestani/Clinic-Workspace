@@ -1,4 +1,4 @@
-const CACHE = 'consultorio-v2';
+const CACHE = 'consultorio-v3';
 const ARQUIVOS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', function(e){
