@@ -41,7 +41,7 @@
   --fonte-titulo:"Baloo 2","Nunito",system-ui,sans-serif;
   --fonte-texto:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--branco);color:var(--texto);font-family:var(--fonte-texto);font-size:15px;line-height:1.5;min-height:100vh;padding-top:env(safe-area-inset-top,0px)}
 h1{font-family:var(--fonte-titulo);font-size:30px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;color:var(--texto)}
@@ -211,6 +211,10 @@ body.escuro .modal-fundo{background:rgba(0,0,0,.5)}
 .aceite input{margin-top:4px;width:18px;height:18px;accent-color:var(--verde-forte)}
 .ajuda{color:var(--muted);font-size:13px;margin-top:16px}
 .campo .mostrar{background:none;border:0;color:var(--dourado-texto);font:inherit;font-size:13px;padding:4px 0;margin-top:4px;text-decoration:underline}
+.campo.login-senha{position:relative}
+.campo.login-senha input{padding-right:46px}
+.campo.login-senha .mostrar{position:absolute;right:8px;top:29px;width:34px;height:34px;margin:0;padding:7px;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:50%}
+.campo.login-senha .mostrar svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* aviso */
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--branco);border:1px solid var(--dourado);border-radius:999px;padding:10px 18px;box-shadow:var(--sombra);font-size:14px;z-index:200;animation:subir .25s ease-out;max-width:90%}
@@ -319,7 +323,7 @@ aside{display:none}
       </label>
       <label class="campo" id="campo-senha">Senha
         <input id="a-senha" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
-        <button type="button" class="mostrar" id="a-ver">Mostrar senha</button>
+        <button type="button" class="mostrar" id="a-ver" aria-label="Mostrar senha" title="Mostrar senha">Mostrar senha</button>
       </label>
       <label class="campo" id="campo-conf" hidden>Confirmar senha
         <input id="a-conf" type="password" autocomplete="new-password" placeholder="Digite a senha de novo">
@@ -336,7 +340,7 @@ aside{display:none}
     </div>
 
     <div class="msg" id="a-msg" aria-live="polite"></div>
-    <div id="demo-area" hidden style="margin-top:18px"><button type="button" class="btn sec largo" id="btn-demo">Ver demonstração (sem login)</button><p class="ajuda">Modo de visualização: os dados não são salvos.</p></div>
+    <div id="demo-area" hidden></div>
     <p class="ajuda">Não recebeu o e-mail? Verifique a caixa de spam. Por segurança, o acesso é bloqueado por alguns minutos após muitas tentativas erradas.</p>
   </div>
 </div>
@@ -513,22 +517,8 @@ aside{display:none}
   var S={view:'inicio',calMes:new Date(HOJE.getFullYear(),HOJE.getMonth(),1),agMode:'semana',agMes:new Date(HOJE.getFullYear(),HOJE.getMonth(),1),agSel:key(HOJE),agSemana:HOJE,pacId:null,busca:''};
 
   function exemplos(){
-    var D=function(o){return key(addDays(HOJE,o));};
-    return {
-      perfil:{nome:'Luciani Nascimento',telefone:'',instagram:''},
-      pacientes:[
-        {id:1,nome:'Ana Souza',end:'Rua das Flores, 120',tel:'51999112233'},
-        {id:2,nome:'Felipe Lima',end:'Av. Ipiranga, 800',tel:'51988776655'}
-      ],
-      agenda:[
-        {id:1,d:D(-4),t:'09:00',p:1,tipo:'Fisioterapia',obs:'',ficha:{queixa:'Dor lombar ao levantar da cadeira',tec:'Mobilização lombar e alongamentos',pontos:'',evo:'Dor reduziu de 7 para 6 na escala EVA.',orient:'Alongamentos leves em casa, duas vezes ao dia.',prox:'Reavaliar em 7 dias'}},
-        {id:2,d:D(-3),t:'14:00',p:2,tipo:'Laser',obs:'Primeira sessão',ficha:{queixa:'Dor no ombro direito após treino',tec:'Laser 660 nm, aplicação no tendão supraespinhal',pontos:'',evo:'Sem queixa de dor durante a aplicação. Pouca mudança de movimento nesta sessão.',orient:'Evitar esforço de braço acima da cabeça por alguns dias.',prox:'Reavaliar em 7 dias'}},
-        {id:3,d:D(-2),t:'15:30',p:1,tipo:'Fisioterapia',obs:'',ficha:{queixa:'Dor lombar persistente',tec:'Fortalecimento de core e mobilização',pontos:'',evo:'Melhora na flexão. Consegue se abaixar sem apoio.',orient:'Manter caminhada diária de 20 minutos.',prox:'Reavaliar em 7 dias'}},
-        {id:5,d:D(-1),t:'10:00',p:1,tipo:'Fisioterapia + Laser',obs:'',ficha:{queixa:'Dor lombar ao sentar por muito tempo',tec:'Fisioterapia (mobilização e alongamentos) e laser 660 nm',pontos:'',evo:'Melhora na flexão. Dor reduziu de 6 para 4 na escala EVA.',orient:'Manter alongamentos em casa e evitar sentar por mais de 1 hora seguida.',prox:'Reavaliar em 7 dias'}},
-        {id:4,d:D(0),t:'17:00',p:2,tipo:'Acupuntura',obs:'Pontos BL23, VB30',ficha:null}
-      ],
-      nextId:100
-    };
+    var m=metaUsuario||{};
+    return {perfil:{nome:m.nome||'',telefone:m.telefone||'',nascimento:m.nascimento||'',area:m.area||'',instagram:'',registro:'',endereco:'',outros:''},pacientes:[],agenda:[],nextId:100};
   }
 
   function $(id){return document.getElementById(id);}
@@ -596,9 +586,12 @@ aside{display:none}
   }
   function carregarDados(){
     return sb.from('consultorio').select('payload').eq('user_id',uid).maybeSingle().then(function(r){
-      if(r.error){toast('Não foi possível carregar os dados.');aplicarEstado(exemplos());return;}
+      if(r.error){toast('Não foi possível carregar os dados.');aplicarEstado(novaConta());return;}
       if(!r.data){aplicarEstado(novaConta());salvar();return;}
       aplicarEstado(r.data.payload);
+      var m=metaUsuario||{},alterou=false;
+      ['nome','telefone','nascimento','area'].forEach(function(c){if(!perfil[c]&&m[c]){perfil[c]=m[c];alterou=true;}});
+      if(alterou)salvar();
     });
   }
   function ouvirOutrosAparelhos(){
@@ -736,7 +729,7 @@ aside{display:none}
 
   function renderHome(){
     var agora=new Date(),hr=agora.getHours();
-    var primeiro=(perfil.nome||'').split(' ')[0];
+    var primeiro=(perfil.nome||'').trim().split(/\s+/)[0]||'';
     $('home-saud').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(primeiro?', '+primeiro:'');
     var dt=agora.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
     $('home-data').textContent=dt.charAt(0).toUpperCase()+dt.slice(1);
@@ -907,9 +900,11 @@ aside{display:none}
     renderAvatares();
     $('p-nome').textContent=nome;
     var linhas=[];
+    if(perfil.area)linhas.push(perfil.area);
+    if(perfil.nascimento){var nasc=new Date(perfil.nascimento+'T12:00:00');linhas.push('Nascimento: '+nasc.toLocaleDateString('pt-BR'));}
     if(perfil.telefone)linhas.push(fmtTel(perfil.telefone));
     if(instaHandle(perfil.instagram))linhas.push('@'+instaHandle(perfil.instagram));
-    $('p-dados').textContent=linhas.length?linhas.join(' · '):'Adicione seu telefone e Instagram';
+    $('p-dados').textContent=linhas.length?linhas.join(' · '):'Complete seus dados profissionais';
     $('p-f-nome').value=perfil.nome;
     $('p-f-tel').value=fmtTel(perfil.telefone);
     $('p-f-insta').value=perfil.instagram?'@'+instaHandle(perfil.instagram):'';
@@ -1277,6 +1272,10 @@ aside{display:none}
     $('campo-area').hidden=!criar;
     $('campo-conf').hidden=!(criar||nova);
     $('campo-senha').hidden=esqueci;
+    $('campo-senha').classList.toggle('login-senha',entrar);
+    $('a-ver').innerHTML=entrar?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>':'Mostrar senha';
+    $('a-ver').setAttribute('aria-label','Mostrar senha');
+    $('a-ver').title='Mostrar senha';
     $('a-esqueci').hidden=(criar||esqueci||nova);
     $('a-email').parentNode.hidden=(nova);
     $('a-senha').setAttribute('autocomplete',criar||nova?'new-password':'current-password');
@@ -1310,7 +1309,10 @@ aside{display:none}
     var campos=[$('a-senha'),$('a-conf')];
     var mostrar=$('a-senha').type==='password';
     campos.forEach(function(c){c.type=mostrar?'text':'password';});
-    this.textContent=mostrar?'Ocultar senha':'Mostrar senha';
+    var login=modo==='entrar';
+    this.setAttribute('aria-label',mostrar?'Ocultar senha':'Mostrar senha');
+    this.title=mostrar?'Ocultar senha':'Mostrar senha';
+    this.innerHTML=login?(mostrar?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'):(mostrar?'Ocultar senha':'Mostrar senha');
   });
 
   $('auth-form').addEventListener('submit',function(e){
@@ -1423,7 +1425,7 @@ aside{display:none}
 
   /* ====== inicialização ====== */
   function entrarDemo(){
-    uid=null;emailAtual='demonstracao@exemplo.com';
+    uid=null;emailAtual='';
     aplicarEstado(exemplos());
     $('auth').hidden=true;$('app').hidden=false;
     renderTudo();go('inicio');
@@ -1432,8 +1434,8 @@ aside{display:none}
 
   if(!CONFIG_OK){
     $('auth').hidden=false;
-    $('demo-area').hidden=false;
-    setMsg('Banco de dados ainda não configurado. Você pode ver a demonstração abaixo.');
+    $('demo-area').hidden=true;
+    setMsg('Banco de dados ainda não configurado. Peça ajuda para concluir a instalação.',true);
   } else if(!window.supabase){
     $('auth').hidden=false;
     setMsg('Não foi possível carregar o sistema de login. Verifique a internet.',true);
