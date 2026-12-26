@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Montserrat:wght@700;800;900&family=Nunito:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Archivo:wght@700;800;900&family=Montserrat:wght@700;800;900&family=Nunito:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script>
@@ -1201,10 +1201,10 @@
     }
 
     .titulo-app {
-      font-family: "Montserrat", system-ui, sans-serif;
+      font-family: "Archivo", "Montserrat", system-ui, sans-serif;
       font-weight: 900;
-      font-size: 27px;
-      letter-spacing: .06em;
+      font-size: 23px;
+      letter-spacing: .02em;
       text-transform: uppercase;
       color: var(--texto);
       display: inline-block;
@@ -1810,6 +1810,13 @@
         </div>
 
         <div class="card">
+          <h2>Avisos</h2>
+          <p class="sub" style="margin-bottom:12px">Receba no celular a lista de atendimentos do dia, com paciente, horário e local. Vale só para este aparelho.</p>
+          <div class="acoes"><button class="btn ouro" data-act="avisos-ativar">Ativar avisos</button></div>
+          <div class="msg" id="av-msg" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
           <h2>Meus dados</h2>
           <form id="perfil-form" novalidate>
             <label class="campo">Nome completo<input type="text" maxlength="80" id="p-f-nome"
@@ -1872,6 +1879,7 @@
     (function () {
       /* ====== CONFIGURAÇÃO DO BANCO (Supabase) ====== */
       var CONFIG = { url: 'https://kddieszzxyepwzemerix.supabase.co', anon: 'sb_publishable_U-rhuogIZ76CjmvT4mUkig_6tgXDTWR' };
+      CONFIG.vapid = 'SUA_CHAVE_PUBLICA_VAPID';
       var CONFIG_OK = CONFIG.url.indexOf('SEU-PROJETO') < 0;
 
       var DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
@@ -2101,7 +2109,42 @@
         aplicarTema(localStorage.getItem('consultorio-tema') === 'escuro');
       } catch (e) { aplicarTema(false); }
 
-      /* ====== navegação ====== */
+      /* ====== avisos (notificações push) ====== */
+  function urlBase64ToUint8Array(b64) {
+    var pad = '='.repeat((4 - b64.length % 4) % 4);
+    var base = (b64 + pad).replace(/-/g, '+').replace(/_/g, '/');
+    var raw = atob(base);
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  async function ativarAvisos() {
+    var msg = $('av-msg');
+    msg.className = 'msg';
+    if (!sb || !uid) { msg.textContent = 'Entre na sua conta para ativar os avisos.'; return; }
+    if (!CONFIG.vapid || CONFIG.vapid.indexOf('SUA_CHAVE') === 0) { msg.textContent = 'Avisos ainda não configurados no servidor.'; return; }
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+      msg.textContent = 'Este aparelho não aceita avisos. No iPhone, instale o app pela opção Tela de Início.';
+      return;
+    }
+    try {
+      var permissao = await Notification.requestPermission();
+      if (permissao !== 'granted') { msg.className = 'msg erro'; msg.textContent = 'Permissão não concedida. Você pode liberar nas configurações do navegador.'; return; }
+      var reg = await navigator.serviceWorker.ready;
+      var sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(CONFIG.vapid) });
+      }
+      var r = await sb.from('push_inscricoes').upsert({ endpoint: sub.endpoint, user_id: uid, dados: sub.toJSON() }, { onConflict: 'endpoint' });
+      if (r.error) { msg.className = 'msg erro'; msg.textContent = 'Não foi possível salvar o aviso. Tente de novo.'; return; }
+      msg.textContent = 'Avisos ativados neste aparelho. Você vai receber o resumo do dia.';
+    } catch (e) {
+      msg.className = 'msg erro';
+      msg.textContent = 'Não foi possível ativar os avisos neste aparelho.';
+    }
+  }
+
+  /* ====== navegação ====== */
       function go(v, semPilha) {
         if (!semPilha && S.view !== v) pilha.push(S.view);
         S.view = v;
@@ -2619,6 +2662,9 @@
             toast('Cópia dos dados baixada.');
             break;
           }
+          case 'avisos-ativar':
+            ativarAvisos();
+            break;
           case 'sair':
             confirmar('Sair deste aparelho? Seus dados continuam salvos na sua conta.', 'Sair', function () {
               if (sb) sb.auth.signOut(); else mostrarLogin();
