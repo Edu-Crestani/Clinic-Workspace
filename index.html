@@ -1,1488 +1,2848 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
-<title>Consultório · Área da profissional</title>
-<link rel="manifest" href="manifest.json">
-<meta id="meta-theme-color" name="theme-color" content="#FFFFFF">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Consultório">
-<meta id="meta-apple-status-bar" name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Montserrat:wght@700;800;900&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<style>
-:root{
-  --branco:#FFFFFF;
-  --branco-hover:rgba(0,0,0,.025);
-  --texto:#2E3A2B;
-  --muted:#5F6E5C;
-  --verde-forte:#5FAE4E;
-  --verde-forte-hover:#4C9A3C;
-  --verde:#A9D18E;
-  --verde-claro:#EEF7E6;
-  --verde-texto:#2F5A22;
-  --dourado:#DCB958;
-  --hover-ilha:rgba(0,0,0,.025);
-  --hover-suave:rgba(0,0,0,.025);
-  --hover-mes:rgba(169,209,142,.2);
-  --hover-semana:rgba(0,0,0,.025);
-  --dourado-texto:#8A6A16;
-  --borda:#E6E1CF;
-  --perigo:#A32D2D;
-  --perigo-claro:#FBEAEA;
-  --sombra:0 8px 24px rgba(46,58,43,.14);
-  --fonte-titulo:"Baloo 2","Nunito",system-ui,sans-serif;
-  --fonte-texto:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
-html{background:var(--branco);color-scheme:light}
-html.escuro{background:#262624;color-scheme:dark}
-body{background:var(--branco);color:var(--texto);font-family:var(--fonte-texto);font-size:15px;line-height:1.5;min-height:100vh;min-height:100dvh;padding-top:env(safe-area-inset-top,0px)}
-h1{font-family:var(--fonte-titulo);font-size:30px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;color:var(--texto)}
-h2{font-family:var(--fonte-titulo);font-size:18px;font-weight:600;margin:0 0 12px}
-p{margin:0}
-[hidden]{display:none!important}
-button{cursor:pointer}
-[data-act]{cursor:pointer}
-.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
-.view{display:none}
-.view.on{display:block;animation:entrar .3s ease-out}
-.main{padding:22px 16px 140px;max-width:1100px}
-.card{background:var(--branco);border:1px solid var(--borda);border-radius:16px;padding:18px;margin-bottom:14px}
-.grid2{display:grid;gap:14px;grid-template-columns:1fr}
-.topo-linha{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:var(--verde);color:var(--texto);font:inherit;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;text-decoration:none;transition:background-color .2s,transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn.sec{background:transparent;border:1px solid var(--dourado);color:var(--dourado-texto)}
-.btn.sec:hover{background:var(--branco-hover)}
-.btn.ouro{background:var(--verde-forte);color:#fff}
-.btn.ouro:hover{background:var(--verde-forte-hover)}
-.btn.perigo{background:var(--perigo);color:#fff}
-.btn.perigo-sec{background:transparent;border:1px solid var(--perigo);color:var(--perigo)}
-.btn.perigo-sec:hover{background:var(--perigo-claro)}
-.btn.pequeno{padding:7px 12px;font-size:13px}
-.btn.largo{width:100%;padding:13px}
-.link{background:none;border:0;color:var(--dourado-texto);font:inherit;font-size:14px;text-decoration:underline;padding:6px 0}
-.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.mais{width:46px;height:46px;border-radius:50%;border:0;background:var(--verde-forte);color:#fff;font-size:26px;line-height:1;flex:none;transition:transform .2s,background-color .2s}
-.mais:hover{transform:rotate(90deg);background:var(--verde-forte-hover)}
-.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 8px;margin:0 -8px;border-bottom:1px solid var(--borda);border-radius:10px;transition:background-color .2s}
-.linha:hover{background:var(--branco-hover)}
-.linha:last-child{border-bottom:0}
-.linha .info{min-width:0;flex:1}
-.linha .nome{font-weight:600;color:var(--texto);font-size:15px}
-.linha .detalhe{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.linha .dt{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}
-.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--verde-claro);color:var(--verde-texto);border:1px solid var(--verde);white-space:nowrap}
-.tag.agendado{background:var(--branco);color:var(--dourado-texto);border-color:var(--dourado)}
-.item-clicavel{cursor:pointer;background:none;border:0;width:100%;text-align:left;font:inherit;padding:0;color:inherit;display:block}
-.more{position:relative;flex:none}
-.more>button{width:36px;height:36px;border-radius:50%;border:1px solid var(--borda);background:var(--branco);font-size:18px;line-height:1;color:var(--texto);transition:background-color .2s,border-color .2s}
-.more>button:hover{background:var(--verde-claro);border-color:var(--verde)}
-.menu-op{position:absolute;right:0;top:42px;background:var(--branco);border:1px solid var(--borda);border-radius:12px;min-width:180px;z-index:15;padding:6px;overflow:hidden;animation:subir .2s ease-out;box-shadow:var(--sombra)}
-.menu-op button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:14px;padding:10px 12px;border-radius:8px;color:var(--texto);transition:background-color .15s}
-.menu-op button:hover{background:var(--verde-claro)}
-.menu-op button.perigo{color:var(--perigo)}
-.menu-op button.perigo:hover{background:var(--perigo-claro)}
-.nav-cal{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
-.nav-cal span{font-family:var(--fonte-titulo);font-size:16px;font-weight:600}
-.nav-cal button{background:var(--verde-claro);border:1px solid var(--verde);border-radius:10px;width:36px;height:36px;font-size:18px;color:var(--verde-texto);transition:background-color .2s,transform .2s}
-.nav-cal button:hover{background:var(--verde);transform:scale(1.05)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.wd{font-size:12px;color:var(--muted);text-align:center;padding:4px 0}
-.dia{position:relative;height:42px;border:0;border-radius:12px;background:transparent;color:var(--texto);font:inherit;transition:background-color .2s,transform .2s}
-.dia:hover{background:var(--hover-mes);transform:scale(1.06)}
-.dia.out{color:#A9B3A6}
-.dia.hoje{box-shadow:inset 0 0 0 2px var(--verde-forte)}
-.dia.sel{background:var(--verde);color:var(--texto);font-weight:600}
-.dot{position:absolute;bottom:5px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:var(--verde-forte)}
-.seg{display:inline-flex;background:var(--verde-claro);border-radius:999px;padding:4px;margin-bottom:12px}
-.seg button{border:0;background:transparent;font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;color:var(--verde-texto);transition:background-color .2s}
-.seg button[aria-pressed="true"]{background:var(--branco);font-weight:600;box-shadow:0 0 0 1px var(--verde)}
-.dia-sec{border:1px solid var(--borda);border-radius:12px;padding:10px 12px;margin-bottom:8px;transition:border-color .2s,background-color .2s;cursor:pointer}
-.dia-sec:hover{border-color:var(--verde);background:var(--hover-semana)}
-.dia-sec .linha:hover{background:var(--hover-semana)}
-.dia-sec.ativo{border-color:var(--verde-forte);box-shadow:0 0 0 1px var(--verde-forte)}
-.dia-sec .hdr{font-weight:600;font-size:14px;margin-bottom:4px;color:var(--texto)}
-.vazio{color:var(--muted);font-size:14px;padding:6px 0}
-.campo{display:block;margin-bottom:12px;font-size:13px;color:var(--muted)}
-.campo input,.campo select{display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--texto);font:inherit;font-size:15px;transition:border-color .2s}
-.campo input:focus,.campo select:focus{outline:none;border-color:var(--verde-forte);box-shadow:0 0 0 3px var(--verde-claro)}
-.msg{font-size:14px;min-height:18px;color:var(--verde-texto);margin-top:8px}
-.msg.erro{color:var(--perigo)}
-.busca{width:100%;padding:11px 16px;border:1px solid var(--borda);border-radius:999px;font:inherit;font-size:15px;margin-bottom:14px;background:var(--branco);color:var(--texto);transition:border-color .2s}
-.busca:focus{outline:none;border-color:var(--verde-forte);box-shadow:0 0 0 3px var(--verde-claro)}
-.ficha-linha{display:grid;grid-template-columns:120px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--borda);font-size:15px}
-.ficha-linha b{color:var(--muted);font-weight:500;font-size:13px}
-.ficha-bloco{padding:10px 0;border-bottom:1px solid var(--borda)}
-.ficha-bloco b{display:block;color:var(--muted);font-weight:500;font-size:13px;margin-bottom:4px}
-.acoes-pac{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
-.exemplo{font-size:12px;color:var(--muted);margin:0 0 12px}
-.cab{display:flex;align-items:center;gap:10px;min-width:0}
-.lembrete{border:1px dashed var(--dourado)}
-.prox-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px;border-radius:12px;cursor:pointer;transition:background-color .2s}
-.prox-item:hover{background:var(--hover-suave)}
-.prox-pontos{display:flex;justify-content:center;gap:6px;margin-top:10px}
-.ponto{width:8px;height:8px;border-radius:2px;border:0;background:var(--borda);padding:0;transition:background-color .3s,transform .3s}
-.ponto.on{background:var(--verde-forte);transform:scale(1.2)}
-.voltar{width:34px;height:34px;border-radius:10px;border:1px solid var(--borda);background:var(--branco);color:var(--texto);display:flex;align-items:center;justify-content:center;flex:none;transition:background-color .2s,border-color .2s,transform .2s}
-.voltar:hover{background:var(--verde-claro);border-color:var(--verde);transform:translateX(-2px)}
-.voltar .ico{width:16px;height:16px}
-.tipos{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-.tipo-chip{position:relative;cursor:pointer}
-.tipo-chip input{position:absolute;opacity:0;width:0;height:0}
-.tipo-chip span{display:inline-block;padding:8px 14px;border:1px solid var(--borda);border-radius:999px;font-size:14px;color:var(--texto);transition:background-color .2s,border-color .2s}
-.tipo-chip:hover span{border-color:var(--verde)}
-.tipo-chip input:checked + span{background:var(--verde);border-color:var(--verde-forte);font-weight:600}
-.tipo-chip input:focus-visible + span{outline:2px solid var(--dourado);outline-offset:2px}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+  <title>Consultório · Área da profissional</title>
+  <link rel="manifest" href="manifest.json">
+  <meta id="meta-theme-color" name="theme-color" content="#FFFFFF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Consultório">
+  <meta id="meta-apple-status-bar" name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Montserrat:wght@700;800;900&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <style>
+    :root {
+      --branco: #FFFFFF;
+      --branco-hover: rgba(0, 0, 0, .025);
+      --texto: #2E3A2B;
+      --muted: #5F6E5C;
+      --verde-forte: #5FAE4E;
+      --verde-forte-hover: #4C9A3C;
+      --verde: #A9D18E;
+      --verde-claro: #EEF7E6;
+      --verde-texto: #2F5A22;
+      --dourado: #DCB958;
+      --hover-ilha: rgba(0, 0, 0, .025);
+      --hover-suave: rgba(0, 0, 0, .025);
+      --hover-mes: rgba(169, 209, 142, .2);
+      --hover-semana: rgba(0, 0, 0, .025);
+      --dourado-texto: #8A6A16;
+      --borda: #E6E1CF;
+      --perigo: #A32D2D;
+      --perigo-claro: #FBEAEA;
+      --sombra: 0 8px 24px rgba(46, 58, 43, .14);
+      --fonte-titulo: "Baloo 2", "Nunito", system-ui, sans-serif;
+      --fonte-texto: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
 
-/* avatar (foto ou iniciais) */
-.avatar{width:64px;height:64px;border-radius:50%;background:var(--verde-claro);border:2px solid var(--dourado);display:flex;align-items:center;justify-content:center;font-family:var(--fonte-titulo);font-size:24px;font-weight:600;color:var(--verde-texto);flex:none;overflow:hidden}
-.avatar.grande{width:96px;height:96px;font-size:32px}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar-mini{width:40px;height:40px;border-radius:50%;background:var(--verde-claro);border:2px solid var(--dourado);display:flex;align-items:center;justify-content:center;font-family:var(--fonte-titulo);font-weight:600;font-size:15px;color:var(--verde-texto);overflow:hidden;flex:none;cursor:pointer}
-.avatar-mini img{width:100%;height:100%;object-fit:cover;display:block}
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent
+    }
 
-/* interruptor (modo escuro) */
-.linha-switch{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.linha-switch .t{font-weight:600}
-.linha-switch .d{color:var(--muted);font-size:13px}
-.switch{position:relative;display:inline-block;width:58px;height:32px;flex:none}
-.switch input{opacity:0;width:0;height:0;position:absolute}
-.trilho{position:absolute;inset:0;background:var(--borda);border-radius:999px;transition:background-color .3s ease}
-.bolinha{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .3s ease}
-.switch input:checked + .trilho{background:var(--verde-forte)}
-.switch input:checked + .trilho .bolinha{transform:translateX(26px)}
-.switch input:focus-visible + .trilho{outline:2px solid var(--dourado);outline-offset:2px}
+    html,
+    body {
+      margin: 0;
+      min-height: 100%
+    }
 
-/* modo escuro: cinza-escuro suave, como o fundo deste chat */
-body.escuro{
-  color-scheme:dark;
-  --branco:#262624;
-  --branco-hover:#2F2E2B;
-  --texto:#EDEBE4;
-  --muted:#A9A69A;
-  --verde-forte:#7CC46A;
-  --verde-forte-hover:#94D482;
-  --verde:#4F7A3D;
-  --verde-claro:#2D3A28;
-  --verde-texto:#CFE8C0;
-  --dourado:#7F6B3B;
-  --dourado-texto:#D9C48A;
-  --borda:#3C3B37;
-  --perigo:#E8837A;
-  --perigo-claro:#3A2624;
-  --ilha:#2A2927;
-  --sombra:0 8px 24px rgba(0,0,0,.4);
-  --hover-ilha:#34332F;
-  --hover-suave:rgba(124,196,106,.14);
-  --hover-mes:rgba(124,196,106,.14);
-  --hover-semana:#34332F;
-}
-body.escuro .btn.ouro,body.escuro .mais{color:#1D2A18}
-body.escuro .tag.agendado{background:var(--branco)}
-body.escuro .modal-fundo{background:rgba(0,0,0,.5)}
+    html {
+      background: var(--branco);
+      color-scheme: light
+    }
 
-/* perfil da profissional */
-.perfil-topo{display:flex;align-items:center;gap:16px;margin-bottom:18px}
-.avatar{width:64px;height:64px;border-radius:50%;background:var(--verde-claro);border:2px solid var(--dourado);display:flex;align-items:center;justify-content:center;font-family:var(--fonte-titulo);font-size:24px;font-weight:600;color:var(--verde-texto);flex:none}
-.perfil-nome{font-family:var(--fonte-titulo);font-size:28px;font-weight:600;line-height:1.1}
-.perfil-dados{color:var(--muted);font-size:15px;margin-top:4px}
-.cartao{border:2px solid var(--dourado);border-radius:20px;padding:24px;background:var(--branco);text-align:center}
-.cartao .c-nome{font-family:var(--fonte-titulo);font-size:30px;font-weight:600;color:var(--texto)}
-.cartao .c-linha{font-size:20px;margin-top:8px;color:var(--texto)}
-.cartao .c-rot{font-size:15px;color:var(--muted);margin-top:14px}
-.acoes-cartao{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+    html.escuro {
+      background: #262624;
+      color-scheme: dark
+    }
 
-/* login */
-.auth{position:fixed;inset:0;background:var(--branco);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;overflow:auto}
-.auth-card{width:100%;max-width:400px;margin:auto}
-.auth-marca{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.auth-marca strong{font-family:var(--fonte-titulo);font-size:26px;font-weight:600}
-.marca{width:16px;height:16px;border-radius:50%;background:var(--verde);border:2px solid var(--dourado);display:inline-block;flex:none}
-#atalho-teste{cursor:pointer}#atalho-teste:focus-visible{outline:2px solid var(--dourado);outline-offset:4px}
-.auth h2{font-size:22px;margin:0 0 4px}
-.aceite{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:0 0 14px}
-.aceite input{margin-top:4px;width:18px;height:18px;accent-color:var(--verde-forte)}
-.ajuda{color:var(--muted);font-size:13px;margin-top:16px}
-.campo .mostrar{background:none;border:0;color:var(--dourado-texto);font:inherit;font-size:13px;padding:4px 0;margin-top:4px;text-decoration:underline}
-.campo.login-senha{position:relative}
-.campo.login-senha input{padding-right:46px}
-.campo.login-senha .mostrar{position:absolute;right:8px;top:29px;width:34px;height:34px;margin:0;padding:7px;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:50%}
-.campo.login-senha .mostrar svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    body {
+      background: var(--branco);
+      color: var(--texto);
+      font-family: var(--fonte-texto);
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-top: env(safe-area-inset-top, 0px)
+    }
 
-/* aviso */
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--branco);border:1px solid var(--dourado);border-radius:999px;padding:10px 18px;box-shadow:var(--sombra);font-size:14px;z-index:200;animation:subir .25s ease-out;max-width:90%}
+    h1 {
+      font-family: var(--fonte-titulo);
+      font-size: 30px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      letter-spacing: -.01em;
+      color: var(--texto)
+    }
 
-/* modal */
-.modal-fundo{position:fixed;inset:0;background:rgba(46,58,43,.35);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;animation:fade .2s ease-out}
-.modal{background:var(--branco);border-radius:18px;padding:22px;width:100%;max-width:460px;max-height:90vh;overflow:auto;border:1px solid var(--borda);animation:subir .25s ease-out}
-.modal h2{font-size:20px}
-.modal p{color:var(--muted);font-size:14px;margin:0 0 16px}
-.modal .acoes{justify-content:flex-end}
+    h2 {
+      font-family: var(--fonte-titulo);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 12px
+    }
 
-/* navegação */
-aside{display:none}
-.topo-app{position:sticky;top:0;z-index:20;background:var(--branco);border-bottom:1px solid var(--dourado);padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:10px}
-.titulo-app{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:21px;letter-spacing:.06em;text-transform:uppercase;color:var(--texto)}
-.lupa{width:44px;height:44px;border-radius:50%;border:1px solid var(--borda);background:var(--branco);display:flex;align-items:center;justify-content:center;color:var(--texto);transition:background-color .2s,border-color .2s,transform .2s}
-.lupa:hover{background:var(--verde-claro);border-color:var(--verde);transform:scale(1.05)}
-.lupa .ico{width:20px;height:20px}
-.busca-painel{position:absolute;right:16px;left:16px;top:calc(100% + 8px);background:var(--branco);border:1px solid var(--borda);border-radius:16px;box-shadow:var(--sombra);padding:14px;max-height:70vh;overflow:auto;z-index:25;animation:descer .2s ease-out}
-.busca-painel .busca{margin-bottom:10px}
-.item-busca{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:10px 8px;border-radius:10px;font:inherit;color:var(--texto);transition:background-color .15s}
-.item-busca:hover{background:var(--verde-claro)}
-.item-busca .nome{font-weight:600}
-.item-busca .detalhe{color:var(--muted);font-size:13px}
-.rot-busca{font-size:13px;color:var(--muted);margin:6px 8px 4px}
-@keyframes descer{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.ilha{position:fixed;left:50%;transform:translateX(-50%) scale(.94);transform-origin:50% 100%;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:calc(100% - 32px);max-width:460px;display:flex;justify-content:space-around;gap:4px;padding:6px;border-radius:999px;background:var(--branco);border:1px solid var(--dourado);z-index:30;box-shadow:0 6px 18px rgba(46,58,43,.12)}
-.ilha button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:48px;border:0;background:transparent;color:var(--muted);font:inherit;padding:0;border-radius:16px;transition:transform .2s ease,background-color .2s ease,color .2s ease}
-.ilha button:hover{transform:translateY(-1px);background:var(--hover-ilha);color:var(--texto)}
-.ilha button:active{transform:scale(.97)}
-.ilha button.on{color:var(--verde-texto);background:var(--verde-claro)}
-.ilha button.on .ico{stroke:var(--verde-forte-hover)}
-.ilha .rotulo{font-size:12px;line-height:1;font-weight:600}
-.ilha .ico{width:calc(28px - var(--p,0)*2px);height:calc(28px - var(--p,0)*2px);display:block;flex:none}
-.ilha{justify-content:space-evenly}
-.ilha button[data-v="agenda"] .ico{width:calc(28px - var(--p,0)*1px);height:calc(28px - var(--p,0)*1px)}
-.ilha button:hover[data-v="agenda"] .ico{transform:scale(.92)}
-.ilha button[data-v="pacientes"]{min-width:calc(76px - var(--p,0)*50px);padding-left:calc(12px - var(--p,0)*8px);padding-right:calc(12px - var(--p,0)*8px)}
-.ilha button[data-v="perfil"]{min-width:calc(76px - var(--p,0)*22px);padding-left:calc(12px - var(--p,0)*1px);padding-right:calc(12px - var(--p,0)*1px)}
-.ilha button{flex:0 0 auto;height:auto;min-width:calc(76px - var(--p,0)*36px);padding:calc(4px - var(--p,0)*1px) calc(12px - var(--p,0)*4px);border-radius:999px}
-.ilha{max-width:calc(440px - var(--p,0)*40px);padding:calc(4px - var(--p,0)*1px)}
-.ilha button{height:auto;transition:transform .2s ease,background-color .2s ease,color .2s ease}
-.ilha .rotulo{display:block;font-size:13px;line-height:1.4;padding-bottom:3px;overflow:visible;max-height:calc(24px*(1 - var(--p,0)));opacity:calc(1 - var(--p,0))}
-.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    p {
+      margin: 0
+    }
 
-@media (min-width:760px){
-  .grid2{grid-template-columns:1fr 1fr}
-}
-@media (min-width:900px){
-  .ilha{display:none}
-  .topo-app{margin-left:76px;padding-left:36px;padding-right:36px}
-  .busca-painel{left:auto;right:36px;width:min(520px,calc(100vw - 160px))}
-  aside{
-    display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:76px;
-    background:var(--branco);border-right:1px solid var(--dourado);padding:22px 12px;
-    overflow:hidden;z-index:40;transition:width .25s ease,box-shadow .25s ease;
-  }
-  aside:hover,aside:has(:focus-visible){width:244px;box-shadow:var(--sombra)}
-  .menu-app{display:flex;flex-direction:column;gap:10px}
-  .menu-app button{display:flex;align-items:center;gap:14px;width:100%;height:54px;padding:0 14px;border:0;background:transparent;color:var(--texto);font:inherit;font-size:16px;border-radius:12px;white-space:nowrap;transition:background-color .2s,transform .2s}
-  .menu-app button:hover{background:var(--hover-ilha)}
-  .menu-app button:active{transform:scale(.98)}
-  .menu-app button.on{background:var(--verde)}
-  .menu-app .ico{width:26px;height:26px;flex:none}
-  .menu-app .rotulo{opacity:0;transition:opacity .2s;font-size:16px}
-  aside:hover .menu-app .rotulo,aside:has(:focus-visible) .menu-app .rotulo{opacity:1}
-  .main{margin-left:76px;padding:30px 36px}
-}
+    [hidden] {
+      display: none !important
+    }
 
-@keyframes troca{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
-.auth-card.troca{animation:troca .3s ease-out}
-.seg button{transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
-.seg button:active{transform:scale(.96)}
-@keyframes entrar{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-@keyframes subir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
-</style>
+    button {
+      cursor: pointer
+    }
+
+    [data-act] {
+      cursor: pointer
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 18px
+    }
+
+    .view {
+      display: none
+    }
+
+    .view.on {
+      display: block;
+      animation: entrar .3s ease-out
+    }
+
+    .main {
+      padding: 22px 16px 140px;
+      max-width: 1100px
+    }
+
+    .card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px
+    }
+
+    .grid2 {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr
+    }
+
+    .topo-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      background: var(--verde);
+      color: var(--texto);
+      font: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color .2s, transform .2s, box-shadow .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-1px)
+    }
+
+    .btn.sec {
+      background: transparent;
+      border: 1px solid var(--dourado);
+      color: var(--dourado-texto)
+    }
+
+    .btn.sec:hover {
+      background: var(--branco-hover)
+    }
+
+    .btn.ouro {
+      background: var(--verde-forte);
+      color: #fff
+    }
+
+    .btn.ouro:hover {
+      background: var(--verde-forte-hover)
+    }
+
+    .btn.perigo {
+      background: var(--perigo);
+      color: #fff
+    }
+
+    .btn.perigo-sec {
+      background: transparent;
+      border: 1px solid var(--perigo);
+      color: var(--perigo)
+    }
+
+    .btn.perigo-sec:hover {
+      background: var(--perigo-claro)
+    }
+
+    .btn.pequeno {
+      padding: 7px 12px;
+      font-size: 13px
+    }
+
+    .btn.largo {
+      width: 100%;
+      padding: 13px
+    }
+
+    .link {
+      background: none;
+      border: 0;
+      color: var(--dourado-texto);
+      font: inherit;
+      font-size: 14px;
+      text-decoration: underline;
+      padding: 6px 0
+    }
+
+    .acoes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px
+    }
+
+    .mais {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--verde-forte);
+      color: #fff;
+      font-size: 26px;
+      line-height: 1;
+      flex: none;
+      transition: transform .2s, background-color .2s
+    }
+
+    .mais:hover {
+      transform: rotate(90deg);
+      background: var(--verde-forte-hover)
+    }
+
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 8px;
+      margin: 0 -8px;
+      border-bottom: 1px solid var(--borda);
+      border-radius: 10px;
+      transition: background-color .2s
+    }
+
+    .linha:hover {
+      background: var(--branco-hover)
+    }
+
+    .linha:last-child {
+      border-bottom: 0
+    }
+
+    .linha .info {
+      min-width: 0;
+      flex: 1
+    }
+
+    .linha .nome {
+      font-weight: 600;
+      color: var(--texto);
+      font-size: 15px
+    }
+
+    .linha .detalhe {
+      color: var(--muted);
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .linha .dt {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+      white-space: nowrap
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--verde-claro);
+      color: var(--verde-texto);
+      border: 1px solid var(--verde);
+      white-space: nowrap
+    }
+
+    .tag.agendado {
+      background: var(--branco);
+      color: var(--dourado-texto);
+      border-color: var(--dourado)
+    }
+
+    .item-clicavel {
+      cursor: pointer;
+      background: none;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      padding: 0;
+      color: inherit;
+      display: block
+    }
+
+    .more {
+      position: relative;
+      flex: none
+    }
+
+    .more>button {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--borda);
+      background: var(--branco);
+      font-size: 18px;
+      line-height: 1;
+      color: var(--texto);
+      transition: background-color .2s, border-color .2s
+    }
+
+    .more>button:hover {
+      background: var(--verde-claro);
+      border-color: var(--verde)
+    }
+
+    .menu-op {
+      position: absolute;
+      right: 0;
+      top: 42px;
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      min-width: 180px;
+      z-index: 15;
+      padding: 6px;
+      overflow: hidden;
+      animation: subir .2s ease-out;
+      box-shadow: var(--sombra)
+    }
+
+    .menu-op button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--texto);
+      transition: background-color .15s
+    }
+
+    .menu-op button:hover {
+      background: var(--verde-claro)
+    }
+
+    .menu-op button.perigo {
+      color: var(--perigo)
+    }
+
+    .menu-op button.perigo:hover {
+      background: var(--perigo-claro)
+    }
+
+    .nav-cal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 10px
+    }
+
+    .nav-cal span {
+      font-family: var(--fonte-titulo);
+      font-size: 16px;
+      font-weight: 600
+    }
+
+    .nav-cal button {
+      background: var(--verde-claro);
+      border: 1px solid var(--verde);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+      color: var(--verde-texto);
+      transition: background-color .2s, transform .2s
+    }
+
+    .nav-cal button:hover {
+      background: var(--verde);
+      transform: scale(1.05)
+    }
+
+    .cal {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px
+    }
+
+    .wd {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 4px 0
+    }
+
+    .dia {
+      position: relative;
+      height: 42px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--texto);
+      font: inherit;
+      transition: background-color .2s, transform .2s
+    }
+
+    .dia:hover {
+      background: var(--hover-mes);
+      transform: scale(1.06)
+    }
+
+    .dia.out {
+      color: #A9B3A6
+    }
+
+    .dia.hoje {
+      box-shadow: inset 0 0 0 2px var(--verde-forte)
+    }
+
+    .dia.sel {
+      background: var(--verde);
+      color: var(--texto);
+      font-weight: 600
+    }
+
+    .dot {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      margin-left: -3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--verde-forte)
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--verde-claro);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 12px
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      font: inherit;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--verde-texto);
+      transition: background-color .2s
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--branco);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--verde)
+    }
+
+    .dia-sec {
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      transition: border-color .2s, background-color .2s;
+      cursor: pointer
+    }
+
+    .dia-sec:hover {
+      border-color: var(--verde);
+      background: var(--hover-semana)
+    }
+
+    .dia-sec .linha:hover {
+      background: var(--hover-semana)
+    }
+
+    .dia-sec.ativo {
+      border-color: var(--verde-forte);
+      box-shadow: 0 0 0 1px var(--verde-forte)
+    }
+
+    .dia-sec .hdr {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: var(--texto)
+    }
+
+    .vazio {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 6px 0
+    }
+
+    .campo {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .campo input,
+    .campo select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 11px;
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      background: var(--branco);
+      color: var(--texto);
+      font: inherit;
+      font-size: 15px;
+      transition: border-color .2s
+    }
+
+    .campo input:focus,
+    .campo select:focus {
+      outline: none;
+      border-color: var(--verde-forte);
+      box-shadow: 0 0 0 3px var(--verde-claro)
+    }
+
+    .msg {
+      font-size: 14px;
+      min-height: 18px;
+      color: var(--verde-texto);
+      margin-top: 8px
+    }
+
+    .msg.erro {
+      color: var(--perigo)
+    }
+
+    .busca {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      font: inherit;
+      font-size: 15px;
+      margin-bottom: 14px;
+      background: var(--branco);
+      color: var(--texto);
+      transition: border-color .2s
+    }
+
+    .busca:focus {
+      outline: none;
+      border-color: var(--verde-forte);
+      box-shadow: 0 0 0 3px var(--verde-claro)
+    }
+
+    .ficha-linha {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--borda);
+      font-size: 15px
+    }
+
+    .ficha-linha b {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px
+    }
+
+    .ficha-bloco {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--borda)
+    }
+
+    .ficha-bloco b {
+      display: block;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+      margin-bottom: 4px
+    }
+
+    .acoes-pac {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0 4px
+    }
+
+    .exemplo {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 12px
+    }
+
+    .cab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0
+    }
+
+    .lembrete {
+      border: 1px dashed var(--dourado)
+    }
+
+    .prox-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color .2s
+    }
+
+    .prox-item:hover {
+      background: var(--hover-suave)
+    }
+
+    .prox-pontos {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px
+    }
+
+    .ponto {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      border: 0;
+      background: var(--borda);
+      padding: 0;
+      transition: background-color .3s, transform .3s
+    }
+
+    .ponto.on {
+      background: var(--verde-forte);
+      transform: scale(1.2)
+    }
+
+    .voltar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--borda);
+      background: var(--branco);
+      color: var(--texto);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      transition: background-color .2s, border-color .2s, transform .2s
+    }
+
+    .voltar:hover {
+      background: var(--verde-claro);
+      border-color: var(--verde);
+      transform: translateX(-2px)
+    }
+
+    .voltar .ico {
+      width: 16px;
+      height: 16px
+    }
+
+    .tipos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 14px
+    }
+
+    .tipo-chip {
+      position: relative;
+      cursor: pointer
+    }
+
+    .tipo-chip input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0
+    }
+
+    .tipo-chip span {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      font-size: 14px;
+      color: var(--texto);
+      transition: background-color .2s, border-color .2s
+    }
+
+    .tipo-chip:hover span {
+      border-color: var(--verde)
+    }
+
+    .tipo-chip input:checked+span {
+      background: var(--verde);
+      border-color: var(--verde-forte);
+      font-weight: 600
+    }
+
+    .tipo-chip input:focus-visible+span {
+      outline: 2px solid var(--dourado);
+      outline-offset: 2px
+    }
+
+    /* avatar (foto ou iniciais) */
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--verde-claro);
+      border: 2px solid var(--dourado);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fonte-titulo);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--verde-texto);
+      flex: none;
+      overflow: hidden
+    }
+
+    .avatar.grande {
+      width: 96px;
+      height: 96px;
+      font-size: 32px
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    .avatar-mini {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--verde-claro);
+      border: 2px solid var(--dourado);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fonte-titulo);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--verde-texto);
+      overflow: hidden;
+      flex: none;
+      cursor: pointer
+    }
+
+    .avatar-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    /* interruptor (modo escuro) */
+    .linha-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    .linha-switch .t {
+      font-weight: 600
+    }
+
+    .linha-switch .d {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 58px;
+      height: 32px;
+      flex: none
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute
+    }
+
+    .trilho {
+      position: absolute;
+      inset: 0;
+      background: var(--borda);
+      border-radius: 999px;
+      transition: background-color .3s ease
+    }
+
+    .bolinha {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+      transition: transform .3s ease
+    }
+
+    .switch input:checked+.trilho {
+      background: var(--verde-forte)
+    }
+
+    .switch input:checked+.trilho .bolinha {
+      transform: translateX(26px)
+    }
+
+    .switch input:focus-visible+.trilho {
+      outline: 2px solid var(--dourado);
+      outline-offset: 2px
+    }
+
+    /* modo escuro: cinza-escuro suave, como o fundo deste chat */
+    body.escuro {
+      color-scheme: dark;
+      --branco: #262624;
+      --branco-hover: #2F2E2B;
+      --texto: #EDEBE4;
+      --muted: #A9A69A;
+      --verde-forte: #7CC46A;
+      --verde-forte-hover: #94D482;
+      --verde: #4F7A3D;
+      --verde-claro: #2D3A28;
+      --verde-texto: #CFE8C0;
+      --dourado: #7F6B3B;
+      --dourado-texto: #D9C48A;
+      --borda: #3C3B37;
+      --perigo: #E8837A;
+      --perigo-claro: #3A2624;
+      --ilha: #2A2927;
+      --sombra: 0 8px 24px rgba(0, 0, 0, .4);
+      --hover-ilha: #34332F;
+      --hover-suave: rgba(124, 196, 106, .14);
+      --hover-mes: rgba(124, 196, 106, .14);
+      --hover-semana: #34332F;
+    }
+
+    body.escuro .btn.ouro,
+    body.escuro .mais {
+      color: #1D2A18
+    }
+
+    body.escuro .tag.agendado {
+      background: var(--branco)
+    }
+
+    body.escuro .modal-fundo {
+      background: rgba(0, 0, 0, .5)
+    }
+
+    /* perfil da profissional */
+    .perfil-topo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--verde-claro);
+      border: 2px solid var(--dourado);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fonte-titulo);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--verde-texto);
+      flex: none
+    }
+
+    .perfil-nome {
+      font-family: var(--fonte-titulo);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.1
+    }
+
+    .perfil-dados {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 4px
+    }
+
+    .cartao {
+      border: 2px solid var(--dourado);
+      border-radius: 20px;
+      padding: 24px;
+      background: var(--branco);
+      text-align: center
+    }
+
+    .cartao .c-nome {
+      font-family: var(--fonte-titulo);
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--texto)
+    }
+
+    .cartao .c-linha {
+      font-size: 20px;
+      margin-top: 8px;
+      color: var(--texto)
+    }
+
+    .cartao .c-rot {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 14px
+    }
+
+    .acoes-cartao {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 18px
+    }
+
+    /* login */
+    .auth {
+      position: fixed;
+      inset: 0;
+      background: var(--branco);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      overflow: auto
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      margin: auto
+    }
+
+    .auth-marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px
+    }
+
+    .auth-marca strong {
+      font-family: var(--fonte-titulo);
+      font-size: 26px;
+      font-weight: 600
+    }
+
+    .marca {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--verde);
+      border: 2px solid var(--dourado);
+      display: inline-block;
+      flex: none
+    }
+
+    #atalho-teste {
+      cursor: pointer
+    }
+
+    #atalho-teste:focus-visible {
+      outline: 2px solid var(--dourado);
+      outline-offset: 4px
+    }
+
+    .auth h2 {
+      font-size: 22px;
+      margin: 0 0 4px
+    }
+
+    .aceite {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 14px
+    }
+
+    .aceite input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--verde-forte)
+    }
+
+    .ajuda {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 16px
+    }
+
+    .campo .mostrar {
+      background: none;
+      border: 0;
+      color: var(--dourado-texto);
+      font: inherit;
+      font-size: 13px;
+      padding: 4px 0;
+      margin-top: 4px;
+      text-decoration: underline
+    }
+
+    .campo.login-senha {
+      position: relative
+    }
+
+    .campo.login-senha input {
+      padding-right: 46px
+    }
+
+    .campo.login-senha .mostrar {
+      position: absolute;
+      right: 8px;
+      top: 29px;
+      width: 34px;
+      height: 34px;
+      margin: 0;
+      padding: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: 50%
+    }
+
+    .campo.login-senha .mostrar svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    /* aviso */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--branco);
+      border: 1px solid var(--dourado);
+      border-radius: 999px;
+      padding: 10px 18px;
+      box-shadow: var(--sombra);
+      font-size: 14px;
+      z-index: 200;
+      animation: subir .25s ease-out;
+      max-width: 90%
+    }
+
+    /* modal */
+    .modal-fundo {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 58, 43, .35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      animation: fade .2s ease-out
+    }
+
+    .modal {
+      background: var(--branco);
+      border-radius: 18px;
+      padding: 22px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow: auto;
+      border: 1px solid var(--borda);
+      animation: subir .25s ease-out
+    }
+
+    .modal h2 {
+      font-size: 20px
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 16px
+    }
+
+    .modal .acoes {
+      justify-content: flex-end
+    }
+
+    /* navegação */
+    aside {
+      display: none
+    }
+
+    .topo-app {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--branco);
+      border-bottom: 1px solid var(--dourado);
+      padding: 12px 16px;
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .titulo-app {
+      font-family: "Montserrat", system-ui, sans-serif;
+      font-weight: 900;
+      font-size: 21px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--texto)
+    }
+
+    .lupa {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--borda);
+      background: var(--branco);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--texto);
+      transition: background-color .2s, border-color .2s, transform .2s
+    }
+
+    .lupa:hover {
+      background: var(--verde-claro);
+      border-color: var(--verde);
+      transform: scale(1.05)
+    }
+
+    .lupa .ico {
+      width: 20px;
+      height: 20px
+    }
+
+    .busca-painel {
+      position: absolute;
+      right: 16px;
+      left: 16px;
+      top: calc(100% + 8px);
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      box-shadow: var(--sombra);
+      padding: 14px;
+      max-height: 70vh;
+      overflow: auto;
+      z-index: 25;
+      animation: descer .2s ease-out
+    }
+
+    .busca-painel .busca {
+      margin-bottom: 10px
+    }
+
+    .item-busca {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: none;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font: inherit;
+      color: var(--texto);
+      transition: background-color .15s
+    }
+
+    .item-busca:hover {
+      background: var(--verde-claro)
+    }
+
+    .item-busca .nome {
+      font-weight: 600
+    }
+
+    .item-busca .detalhe {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .rot-busca {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 6px 8px 4px
+    }
+
+    @keyframes descer {
+      from {
+        opacity: 0;
+        transform: translateY(-6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .ilha {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%) scale(.94);
+      transform-origin: 50% 100%;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      width: calc(100% - 32px);
+      max-width: 460px;
+      display: flex;
+      justify-content: space-around;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--branco);
+      border: 1px solid var(--dourado);
+      z-index: 30;
+      box-shadow: 0 6px 18px rgba(46, 58, 43, .12)
+    }
+
+    .ilha button {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      height: 48px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      padding: 0;
+      border-radius: 16px;
+      transition: transform .2s ease, background-color .2s ease, color .2s ease
+    }
+
+    .ilha button:hover {
+      transform: translateY(-1px);
+      background: var(--hover-ilha);
+      color: var(--texto)
+    }
+
+    .ilha button:active {
+      transform: scale(.97)
+    }
+
+    .ilha button.on {
+      color: var(--verde-texto);
+      background: var(--verde-claro)
+    }
+
+    .ilha button.on .ico {
+      stroke: var(--verde-forte-hover)
+    }
+
+    .ilha .rotulo {
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 600
+    }
+
+    .ilha .ico {
+      width: calc(28px - var(--p, 0)*2px);
+      height: calc(28px - var(--p, 0)*2px);
+      display: block;
+      flex: none
+    }
+
+    .ilha {
+      justify-content: space-evenly
+    }
+
+    .ilha button[data-v="agenda"] .ico {
+      width: calc(28px - var(--p, 0)*1px);
+      height: calc(28px - var(--p, 0)*1px)
+    }
+
+    .ilha button:hover[data-v="agenda"] .ico {
+      transform: scale(.92)
+    }
+
+    .ilha button[data-v="pacientes"] {
+      min-width: calc(76px - var(--p, 0)*50px);
+      padding-left: calc(12px - var(--p, 0)*8px);
+      padding-right: calc(12px - var(--p, 0)*8px)
+    }
+
+    .ilha button[data-v="perfil"] {
+      min-width: calc(76px - var(--p, 0)*22px);
+      padding-left: calc(12px - var(--p, 0)*1px);
+      padding-right: calc(12px - var(--p, 0)*1px)
+    }
+
+    .ilha button {
+      flex: 0 0 auto;
+      height: auto;
+      min-width: calc(76px - var(--p, 0)*36px);
+      padding: calc(4px - var(--p, 0)*1px) calc(12px - var(--p, 0)*4px);
+      border-radius: 999px
+    }
+
+    .ilha {
+      max-width: calc(440px - var(--p, 0)*40px);
+      padding: calc(4px - var(--p, 0)*1px)
+    }
+
+    .ilha button {
+      height: auto;
+      transition: transform .2s ease, background-color .2s ease, color .2s ease
+    }
+
+    .ilha .rotulo {
+      display: block;
+      font-size: 13px;
+      line-height: 1.4;
+      padding-bottom: 3px;
+      overflow: visible;
+      max-height: calc(24px*(1 - var(--p, 0)));
+      opacity: calc(1 - var(--p, 0))
+    }
+
+    .ico {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    @media (min-width:760px) {
+      .grid2 {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media (min-width:900px) {
+      .ilha {
+        display: none
+      }
+
+      .topo-app {
+        margin-left: 76px;
+        padding-left: 36px;
+        padding-right: 36px
+      }
+
+      .busca-painel {
+        left: auto;
+        right: 36px;
+        width: min(520px, calc(100vw - 160px))
+      }
+
+      aside {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 76px;
+        background: var(--branco);
+        border-right: 1px solid var(--dourado);
+        padding: 22px 12px;
+        overflow: hidden;
+        z-index: 40;
+        transition: width .25s ease, box-shadow .25s ease;
+      }
+
+      aside:hover,
+      aside:has(:focus-visible) {
+        width: 244px;
+        box-shadow: var(--sombra)
+      }
+
+      .menu-app {
+        display: flex;
+        flex-direction: column;
+        gap: 10px
+      }
+
+      .menu-app button {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        height: 54px;
+        padding: 0 14px;
+        border: 0;
+        background: transparent;
+        color: var(--texto);
+        font: inherit;
+        font-size: 16px;
+        border-radius: 12px;
+        white-space: nowrap;
+        transition: background-color .2s, transform .2s
+      }
+
+      .menu-app button:hover {
+        background: var(--hover-ilha)
+      }
+
+      .menu-app button:active {
+        transform: scale(.98)
+      }
+
+      .menu-app button.on {
+        background: var(--verde)
+      }
+
+      .menu-app .ico {
+        width: 26px;
+        height: 26px;
+        flex: none
+      }
+
+      .menu-app .rotulo {
+        opacity: 0;
+        transition: opacity .2s;
+        font-size: 16px
+      }
+
+      aside:hover .menu-app .rotulo,
+      aside:has(:focus-visible) .menu-app .rotulo {
+        opacity: 1
+      }
+
+      .main {
+        margin-left: 76px;
+        padding: 30px 36px
+      }
+    }
+
+    @keyframes troca {
+      from {
+        opacity: .5;
+        transform: translateY(4px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .auth-card.troca {
+      animation: troca .3s ease-out
+    }
+
+    .seg button {
+      transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease
+    }
+
+    .seg button:active {
+      transform: scale(.96)
+    }
+
+    @keyframes entrar {
+      from {
+        opacity: 0;
+        transform: translateX(14px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes subir {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ============ LOGIN ============ -->
-<div id="auth" class="auth" hidden>
-  <div class="auth-card">
-    <div class="auth-marca"><span class="marca" id="atalho-teste" role="button" tabindex="0" aria-label="Entrar no modo de teste" title="Entrar no modo de teste"></span><strong>Consultório</strong></div>
+  <!-- ============ LOGIN ============ -->
+  <div id="auth" class="auth" hidden>
+    <div class="auth-card">
+      <div class="auth-marca"><span class="marca" id="atalho-teste" role="button" tabindex="0"
+          aria-label="Entrar no modo de teste" title="Entrar no modo de teste"></span><strong>Consultório</strong></div>
 
-    <h2 id="auth-titulo">Entrar</h2>
-    <p class="sub" id="auth-sub">Use seu e-mail e sua senha para acessar seus pacientes.</p>
+      <h2 id="auth-titulo">Entrar</h2>
+      <p class="sub" id="auth-sub">Use seu e-mail e sua senha para acessar seus pacientes.</p>
 
-    <div class="seg" id="auth-abas" role="group" aria-label="Acesso">
-      <button type="button" data-aba="entrar" aria-pressed="true">Entrar</button>
-      <button type="button" data-aba="criar" aria-pressed="false">Criar conta</button>
-    </div>
-
-    <form id="auth-form" novalidate>
-      <label class="campo" id="campo-nome" hidden>Nome completo
-        <input id="a-nome" type="text" autocomplete="name" placeholder="Como você quer ser chamada">
-      </label>
-      <label class="campo" id="campo-nasc" hidden>Data de nascimento<input id="a-nasc" type="date" autocomplete="bday"></label>
-      <label class="campo" id="campo-tel" hidden>Telefone (com DDD)<input id="a-tel" type="tel" autocomplete="tel" placeholder="(51) 99999-9999"></label>
-      <label class="campo" id="campo-area" hidden>Profissão ou área de atuação<input id="a-area" type="text" maxlength="80" placeholder="Ex.: Fisioterapeuta"></label>
-      <label class="campo">E-mail
-        <input id="a-email" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com">
-      </label>
-      <label class="campo" id="campo-senha">Senha
-        <input id="a-senha" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
-        <button type="button" class="mostrar" id="a-ver" aria-label="Mostrar senha" title="Mostrar senha">Mostrar senha</button>
-      </label>
-      <label class="campo" id="campo-conf" hidden>Confirmar senha
-        <input id="a-conf" type="password" autocomplete="new-password" placeholder="Digite a senha de novo">
-      </label>
-      <label class="aceite" id="campo-termo" hidden>
-        <input type="checkbox" id="a-termo">
-        <span>Li e concordo com a política de privacidade e com o uso dos dados dos meus pacientes somente para o atendimento.</span>
-      </label>
-      <button class="btn ouro largo" type="submit" id="a-enviar">Entrar</button>
-    </form>
-
-    <div class="acoes" style="justify-content:center;margin-top:10px">
-      <button type="button" class="link" id="a-esqueci">Esqueci minha senha</button>
-    </div>
-
-    <div class="msg" id="a-msg" aria-live="polite"></div>
-    <div id="demo-area" hidden></div>
-    <p class="ajuda">Não recebeu o e-mail? Verifique a caixa de spam. Por segurança, o acesso é bloqueado por alguns minutos após muitas tentativas erradas.</p>
-  </div>
-</div>
-
-<!-- ============ APP ============ -->
-<div id="app" hidden>
-
-<aside>
-  
-  <nav class="menu-app" aria-label="Principal">
-    <button class="on" data-act="go" data-v="inicio" data-nav="inicio" aria-label="Início"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="rotulo">Início</span></button>
-    <button data-act="go" data-v="agenda" data-nav="agenda" aria-label="Agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span class="rotulo">Agenda</span></button>
-    <button data-act="go" data-v="pacientes" data-nav="pacientes" aria-label="Pacientes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span class="rotulo">Pacientes</span></button>
-    <button data-act="go" data-v="perfil" data-nav="perfil" aria-label="Área da profissional"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.5-2 3-2s2.5.5 3 2"/><path d="M14 10h4M14 13.5h3"/></svg><span class="rotulo">Área da profissional</span></button>
-  </nav>
-</aside>
-
-<header class="topo-app">
-  <strong class="titulo-app">Consultório</strong>
-  <button type="button" class="lupa" data-act="lupa-abrir" id="lupa" aria-label="Pesquisar pacientes" aria-expanded="false" aria-controls="busca-painel">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
-  </button>
-  <div class="busca-painel" id="busca-painel" hidden>
-    <input class="busca" id="busca-pac" type="search" placeholder="Nome, endereço ou telefone" aria-label="Pesquisar pacientes" autocomplete="off">
-    <div id="busca-res"></div>
-  </div>
-</header>
-
-<main class="main">
-
-  <section class="view on" id="v-inicio">
-    <h1 id="home-saud">Bom dia</h1>
-    <p class="sub" id="home-data"></p>
-    <div class="card lembrete" id="lembrete" hidden></div>
-    <div class="card">
-      <div class="topo-linha">
-        <h2 style="margin:0">Próximos atendimentos</h2>
-        <button class="btn sec pequeno" data-act="atend-agora">Atendimento agora</button>
+      <div class="seg" id="auth-abas" role="group" aria-label="Acesso">
+        <button type="button" data-aba="entrar" aria-pressed="true">Entrar</button>
+        <button type="button" data-aba="criar" aria-pressed="false">Criar conta</button>
       </div>
-      <div id="prox"></div>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <h2>Calendário</h2>
-        <div class="nav-cal">
-          <button data-act="cal-ant" aria-label="Mês anterior">‹</button>
-          <span id="cal-titulo"></span>
-          <button data-act="cal-prox" aria-label="Próximo mês">›</button>
-        </div>
-        <div class="cal" id="cal-home"></div>
-      </div>
-      <div class="card">
-        <div class="topo-linha">
-          <h2 style="margin:0">Pacientes</h2>
-          <button class="btn sec pequeno" data-act="go" data-v="pacientes">Ver todos</button>
-        </div>
-        <div id="pac-home"></div>
-      </div>
-    </div>
-  </section>
 
-  <section class="view" id="v-agenda">
-    <div class="cab"><button class="voltar" data-act="voltar" aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Agenda</h1></div>
-    <p class="sub">Atendimentos marcados</p>
-    <div class="grid2">
-      <div class="card">
-        <div class="seg" role="group" aria-label="Visualização">
-          <button data-act="ag-sem" aria-pressed="true">Semana</button>
-          <button data-act="ag-mes" aria-pressed="false">Mês</button>
-        </div>
-        <div class="nav-cal">
-          <button data-act="ag-ant" aria-label="Anterior">‹</button>
-          <span id="ag-titulo"></span>
-          <button data-act="ag-prox" aria-label="Próximo">›</button>
-        </div>
-        <div id="ag-corpo"></div>
-      </div>
-      <div class="card" id="ag-painel"></div>
-    </div>
-  </section>
-
-  <section class="view" id="v-pacientes">
-    <div class="topo-linha">
-      <div class="cab"><button class="voltar" data-act="voltar" aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Pacientes</h1></div>
-      <button class="mais" data-act="pac-novo" aria-label="Novo paciente">+</button>
-    </div>
-    <div class="card"><div id="lista-pac"></div></div>
-  </section>
-
-  <section class="view" id="v-paciente">
-    <div id="ficha"></div>
-  </section>
-
-  <section class="view" id="v-perfil">
-    <div class="perfil-topo">
-      <div class="avatar grande" id="p-avatar"></div>
-      <div style="flex:1;min-width:0">
-        <div class="perfil-nome" id="p-nome">Seu nome</div>
-        <div class="perfil-dados" id="p-dados">Adicione seu telefone e Instagram</div>
-        <div class="acoes" style="margin-top:10px">
-          <button class="btn sec pequeno" data-act="foto-trocar">Trocar foto</button>
-          <button class="btn sec pequeno" data-act="foto-remover" id="foto-remover" hidden>Remover foto</button>
-        </div>
-        <input type="file" id="foto-input" accept="image/*" hidden>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Aparência</h2>
-      <div class="linha-switch">
-        <div>
-          <div class="t">Modo escuro</div>
-          <div class="d">Tela mais suave para usar à noite. Vale só neste aparelho.</div>
-        </div>
-        <label class="switch"><input type="checkbox" id="tema-switch" aria-label="Modo escuro"><span class="trilho"><span class="bolinha"></span></span></label>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Meus dados</h2>
-      <form id="perfil-form" novalidate>
-        <label class="campo">Nome completo<input type="text" maxlength="80" id="p-f-nome" autocomplete="name"></label>
-        <label class="campo">Telefone (com DDD)<input type="tel" id="p-f-tel" autocomplete="tel" placeholder="(51) 99999-9999"></label>
-        <label class="campo">Instagram<input type="text" id="p-f-insta" placeholder="@seuperfil"></label>
-        <label class="campo">Registro profissional (opcional)<input type="text" maxlength="40" id="p-f-reg" placeholder="Ex.: CREFITO 12345-F"></label>
-        <label class="campo">Endereço do consultório (opcional)<input type="text" maxlength="120" id="p-f-endc" placeholder="Rua, número, bairro, cidade"></label>
-        <label class="campo">Outros contatos ou informações (opcional)<textarea id="p-f-outros" maxlength="300" style="display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--texto);font:inherit;min-height:70px"></textarea></label>
-        <div class="acoes"><button class="btn ouro" type="button" data-act="perfil-salvar">Salvar dados</button></div>
-        <div class="msg" id="p-msg" aria-live="polite"></div>
+      <form id="auth-form" novalidate>
+        <label class="campo" id="campo-nome" hidden>Nome completo
+          <input id="a-nome" type="text" autocomplete="name" placeholder="Como você quer ser chamada">
+        </label>
+        <label class="campo" id="campo-nasc" hidden>Data de nascimento<input id="a-nasc" type="date"
+            autocomplete="bday"></label>
+        <label class="campo" id="campo-tel" hidden>Telefone (com DDD)<input id="a-tel" type="tel" autocomplete="tel"
+            placeholder="(51) 99999-9999"></label>
+        <label class="campo" id="campo-area" hidden>Profissão ou área de atuação<input id="a-area" type="text"
+            maxlength="80" placeholder="Ex.: Fisioterapeuta"></label>
+        <label class="campo">E-mail
+          <input id="a-email" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com">
+        </label>
+        <label class="campo" id="campo-senha">Senha
+          <input id="a-senha" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
+          <button type="button" class="mostrar" id="a-ver" aria-label="Mostrar senha" title="Mostrar senha">Mostrar
+            senha</button>
+        </label>
+        <label class="campo" id="campo-conf" hidden>Confirmar senha
+          <input id="a-conf" type="password" autocomplete="new-password" placeholder="Digite a senha de novo">
+        </label>
+        <label class="aceite" id="campo-termo" hidden>
+          <input type="checkbox" id="a-termo">
+          <span>Li e concordo com a política de privacidade e com o uso dos dados dos meus pacientes somente para o
+            atendimento.</span>
+        </label>
+        <button class="btn ouro largo" type="submit" id="a-enviar">Entrar</button>
       </form>
+
+      <div class="acoes" style="justify-content:center;margin-top:10px">
+        <button type="button" class="link" id="a-esqueci">Esqueci minha senha</button>
+      </div>
+
+      <div class="msg" id="a-msg" aria-live="polite"></div>
+      <div id="demo-area" hidden></div>
+      <p class="ajuda">Não recebeu o e-mail? Verifique a caixa de spam. Por segurança, o acesso é bloqueado por alguns
+        minutos após muitas tentativas erradas.</p>
     </div>
+  </div>
 
-    <div class="card">
-      <h2>Conta</h2>
-      <p class="sub" id="p-email" style="margin-bottom:12px"></p>
-      <div class="acoes"><button class="btn sec" data-act="exportar">Baixar cópia dos meus dados</button><button class="btn perigo-sec" data-act="sair">Sair deste aparelho</button></div>
-    </div>
-  </section>
+  <!-- ============ APP ============ -->
+  <div id="app" hidden>
 
-</main>
+    <aside>
 
-<nav class="ilha" aria-label="Navegação">
-  <button class="on" data-act="go" data-v="inicio" data-nav="inicio" aria-label="Início"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="rotulo">Início</span></button>
-  <button data-act="go" data-v="agenda" data-nav="agenda" aria-label="Agenda"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span class="rotulo">Agenda</span></button>
-  <button data-act="go" data-v="pacientes" data-nav="pacientes" aria-label="Pacientes"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span class="rotulo">Pacientes</span></button>
-  <button data-act="go" data-v="perfil" data-nav="perfil" aria-label="Área da profissional"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.5-2 3-2s2.5.5 3 2"/><path d="M14 10h4M14 13.5h3"/></svg><span class="rotulo">Perfil</span></button>
-</nav>
+      <nav class="menu-app" aria-label="Principal">
+        <button class="on" data-act="go" data-v="inicio" data-nav="inicio" aria-label="Início"><svg class="ico"
+            viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />
+          </svg><span class="rotulo">Início</span></button>
+        <button data-act="go" data-v="agenda" data-nav="agenda" aria-label="Agenda"><svg class="ico" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
+            <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
+          </svg><span class="rotulo">Agenda</span></button>
+        <button data-act="go" data-v="pacientes" data-nav="pacientes" aria-label="Pacientes"><svg class="ico"
+            viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
+          </svg><span class="rotulo">Pacientes</span></button>
+        <button data-act="go" data-v="perfil" data-nav="perfil" aria-label="Área da profissional"><svg class="ico"
+            viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+            <circle cx="9" cy="11" r="2" />
+            <path d="M6 16c.5-1.5 1.5-2 3-2s2.5.5 3 2" />
+            <path d="M14 10h4M14 13.5h3" />
+          </svg><span class="rotulo">Área da profissional</span></button>
+      </nav>
+    </aside>
 
-</div>
+    <header class="topo-app">
+      <strong class="titulo-app">Consultório</strong>
+      <button type="button" class="lupa" data-act="lupa-abrir" id="lupa" aria-label="Pesquisar pacientes"
+        aria-expanded="false" aria-controls="busca-painel">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M20 20l-4.2-4.2" />
+        </svg>
+      </button>
+      <div class="busca-painel" id="busca-painel" hidden>
+        <input class="busca" id="busca-pac" type="search" placeholder="Nome, endereço ou telefone"
+          aria-label="Pesquisar pacientes" autocomplete="off">
+        <div id="busca-res"></div>
+      </div>
+    </header>
 
-<div id="modal-area"></div>
-<div id="toast-area"></div>
+    <main class="main">
 
-<script>
-(function(){
-  /* ====== CONFIGURAÇÃO DO BANCO (Supabase) ====== */
-  var CONFIG={url:'https://kddieszzxyepwzemerix.supabase.co',anon:'sb_publishable_U-rhuogIZ76CjmvT4mUkig_6tgXDTWR'};
-  var CONFIG_OK=CONFIG.url.indexOf('SEU-PROJETO')<0;
+      <section class="view on" id="v-inicio">
+        <h1 id="home-saud">Bom dia</h1>
+        <p class="sub" id="home-data"></p>
+        <div class="card lembrete" id="lembrete" hidden></div>
+        <div class="card">
+          <div class="topo-linha">
+            <h2 style="margin:0">Próximos atendimentos</h2>
+            <button class="btn sec pequeno" data-act="atend-agora">Atendimento agora</button>
+          </div>
+          <div id="prox"></div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <h2>Calendário</h2>
+            <div class="nav-cal">
+              <button data-act="cal-ant" aria-label="Mês anterior">‹</button>
+              <span id="cal-titulo"></span>
+              <button data-act="cal-prox" aria-label="Próximo mês">›</button>
+            </div>
+            <div class="cal" id="cal-home"></div>
+          </div>
+          <div class="card">
+            <div class="topo-linha">
+              <h2 style="margin:0">Pacientes</h2>
+              <button class="btn sec pequeno" data-act="go" data-v="pacientes">Ver todos</button>
+            </div>
+            <div id="pac-home"></div>
+          </div>
+        </div>
+      </section>
 
-  var DIAS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
-  var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-  var HOJE=new Date();HOJE.setHours(12,0,0,0);
+      <section class="view" id="v-agenda">
+        <div class="cab"><button class="voltar" data-act="voltar" aria-label="Voltar"><svg class="ico"
+              viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg></button>
+          <h1>Agenda</h1>
+        </div>
+        <p class="sub">Atendimentos marcados</p>
+        <div class="grid2">
+          <div class="card">
+            <div class="seg" role="group" aria-label="Visualização">
+              <button data-act="ag-sem" aria-pressed="true">Semana</button>
+              <button data-act="ag-mes" aria-pressed="false">Mês</button>
+            </div>
+            <div class="nav-cal">
+              <button data-act="ag-ant" aria-label="Anterior">‹</button>
+              <span id="ag-titulo"></span>
+              <button data-act="ag-prox" aria-label="Próximo">›</button>
+            </div>
+            <div id="ag-corpo"></div>
+          </div>
+          <div class="card" id="ag-painel"></div>
+        </div>
+      </section>
 
-  /* ====== estado ====== */
-  var perfil={nome:'',telefone:'',instagram:'',email:''};
-  var pacientes=[];
-  var agenda=[];
-  var nextId=100;
+      <section class="view" id="v-pacientes">
+        <div class="topo-linha">
+          <div class="cab"><button class="voltar" data-act="voltar" aria-label="Voltar"><svg class="ico"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg></button>
+            <h1>Pacientes</h1>
+          </div>
+          <button class="mais" data-act="pac-novo" aria-label="Novo paciente">+</button>
+        </div>
+        <div class="card">
+          <div id="lista-pac"></div>
+        </div>
+      </section>
 
-  var sb=null, uid=null, emailAtual='', salvarTimer=null, canal=null, metaUsuario={};
-  var deviceId=(function(){try{var d=localStorage.getItem('consultorio-dispositivo');if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('consultorio-dispositivo',d);}return d;}catch(e){return 'x'+Math.random();}})();
+      <section class="view" id="v-paciente">
+        <div id="ficha"></div>
+      </section>
 
-  var pilha=[];
-  var S={view:'inicio',calMes:new Date(HOJE.getFullYear(),HOJE.getMonth(),1),agMode:'semana',agMes:new Date(HOJE.getFullYear(),HOJE.getMonth(),1),agSel:key(HOJE),agSemana:HOJE,pacId:null,busca:''};
+      <section class="view" id="v-perfil">
+        <div class="perfil-topo">
+          <div class="avatar grande" id="p-avatar"></div>
+          <div style="flex:1;min-width:0">
+            <div class="perfil-nome" id="p-nome">Seu nome</div>
+            <div class="perfil-dados" id="p-dados">Adicione seu telefone e Instagram</div>
+            <div class="acoes" style="margin-top:10px">
+              <button class="btn sec pequeno" data-act="foto-trocar">Trocar foto</button>
+              <button class="btn sec pequeno" data-act="foto-remover" id="foto-remover" hidden>Remover foto</button>
+            </div>
+            <input type="file" id="foto-input" accept="image/*" hidden>
+          </div>
+        </div>
 
-  function exemplos(){
-    var m=metaUsuario||{};
-    return {perfil:{nome:m.nome||'',telefone:m.telefone||'',nascimento:m.nascimento||'',area:m.area||'',instagram:'',registro:'',endereco:'',outros:''},pacientes:[],agenda:[],nextId:100};
-  }
+        <div class="card">
+          <h2>Aparência</h2>
+          <div class="linha-switch">
+            <div>
+              <div class="t">Modo escuro</div>
+              <div class="d">Tela mais suave para usar à noite. Vale só neste aparelho.</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="tema-switch" aria-label="Modo escuro"><span
+                class="trilho"><span class="bolinha"></span></span></label>
+          </div>
+        </div>
 
-  function $(id){return document.getElementById(id);}
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function pad(n){return n<10?'0'+n:''+n;}
-  function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
-  function parseKey(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
-  function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
-  function mondayOf(d){return addDays(d,-((d.getDay()+6)%7));}
-  function fmtDia(k){var p=k.split('-');return p[2]+'/'+p[1];}
-  function pac(id){for(var i=0;i<pacientes.length;i++)if(pacientes[i].id===id)return pacientes[i];return null;}
-  function digits(t){return String(t||'').replace(/\D/g,'');}
-  function fmtTel(t){var d=digits(t);if(d.length===11)return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);if(d.length===10)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return t||'';}
-  function waLink(t){var d=digits(t);if(d.length<=11)d='55'+d;return 'https://wa.me/'+d;}
-  function instaHandle(i){return String(i||'').replace(/^@/,'').trim();}
-  function ordenada(lista){return lista.slice().sort(function(a,b){return a.d===b.d?(a.t<b.t?-1:a.t>b.t?1:0):(a.d<b.d?-1:1);});}
-  function atendimentosDe(pid){return ordenada(agenda.filter(function(a){return a.p===pid;}));}
-  function diaAtend(k){return ordenada(agenda.filter(function(a){return a.d===k;}));}
-  function realizado(a){
-    if(a.realizado===true)return true;
-    var agora=new Date(),hoje=key(agora);
-    if(a.d<hoje)return true;
-    if(a.d===hoje){
-      var h=a.t.split(':');
-      var inicio=new Date(agora);inicio.setHours(+h[0],+h[1],0,0);
-      return agora.getTime()-inicio.getTime()>=2*60*60*1000;
-    }
-    return false;
-  }
-  function tagHtml(a){
-    if(!realizado(a))return '<span class="tag agendado">Agendado</span>';
-    return a.ficha?'<span class="tag">Ficha</span>':'<span class="tag agendado">Falta ficha</span>';
-  }
-  function pendentes(){
-    return ordenada(agenda.filter(function(a){return realizado(a)&&!a.ficha;}));
-  }
-  function atendPorId(id){for(var i=0;i<agenda.length;i++)if(agenda[i].id===id)return agenda[i];return null;}
+        <div class="card">
+          <h2>Meus dados</h2>
+          <form id="perfil-form" novalidate>
+            <label class="campo">Nome completo<input type="text" maxlength="80" id="p-f-nome"
+                autocomplete="name"></label>
+            <label class="campo">Telefone (com DDD)<input type="tel" id="p-f-tel" autocomplete="tel"
+                placeholder="(51) 99999-9999"></label>
+            <label class="campo">Instagram<input type="text" id="p-f-insta" placeholder="@seuperfil"></label>
+            <label class="campo">Registro profissional (opcional)<input type="text" maxlength="40" id="p-f-reg"
+                placeholder="Ex.: CREFITO 12345-F"></label>
+            <label class="campo">Endereço do consultório (opcional)<input type="text" maxlength="120" id="p-f-endc"
+                placeholder="Rua, número, bairro, cidade"></label>
+            <label class="campo">Outros contatos ou informações (opcional)<textarea id="p-f-outros" maxlength="300"
+                style="display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--texto);font:inherit;min-height:70px"></textarea></label>
+            <div class="acoes"><button class="btn ouro" type="button" data-act="perfil-salvar">Salvar dados</button>
+            </div>
+            <div class="msg" id="p-msg" aria-live="polite"></div>
+          </form>
+        </div>
 
-  function toast(texto){
-    var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=texto;
-    $('toast-area').innerHTML='';$('toast-area').appendChild(t);
-    setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},3800);
-  }
+        <div class="card">
+          <h2>Conta</h2>
+          <p class="sub" id="p-email" style="margin-bottom:12px"></p>
+          <div class="acoes"><button class="btn sec" data-act="exportar">Baixar cópia dos meus dados</button><button
+              class="btn perigo-sec" data-act="sair">Sair deste aparelho</button></div>
+        </div>
+      </section>
 
-  /* ====== sincronização entre aparelhos ====== */
-  function estadoAtual(){return {perfil:{nome:perfil.nome,telefone:perfil.telefone,instagram:perfil.instagram,registro:perfil.registro||'',endereco:perfil.endereco||'',outros:perfil.outros||'',nascimento:perfil.nascimento||'',area:perfil.area||'',foto:perfil.foto||''},pacientes:pacientes,agenda:agenda,nextId:nextId};}
-  function aplicarEstado(e){
-    e=e||{};
-    perfil=Object.assign({nome:'',telefone:'',instagram:'',email:emailAtual},e.perfil||{});
-    pacientes=e.pacientes||[];
-    agenda=e.agenda||[];
-    nextId=e.nextId||100;
-  }
-  function salvar(){
-    if(!sb||!uid)return;
-    clearTimeout(salvarTimer);
-    salvarTimer=setTimeout(function(){
-      sb.from('consultorio').upsert({user_id:uid,payload:estadoAtual(),device:deviceId,updated_at:new Date().toISOString()})
-        .then(function(r){ if(r.error)toast('Não foi possível salvar. Verifique a conexão.'); });
-    },300);
-  }
-  function novaConta(){
-    var m=metaUsuario||{};
-    return {perfil:{nome:m.nome||'',telefone:m.telefone||'',nascimento:m.nascimento||'',area:m.area||'',instagram:'',registro:'',endereco:'',outros:''},pacientes:[],agenda:[],nextId:100};
-  }
-  function carregarDados(){
-    return sb.from('consultorio').select('payload').eq('user_id',uid).maybeSingle().then(function(r){
-      if(r.error){toast('Não foi possível carregar os dados.');aplicarEstado(novaConta());return;}
-      if(!r.data){aplicarEstado(novaConta());salvar();return;}
-      aplicarEstado(r.data.payload);
-      var m=metaUsuario||{},alterou=false;
-      ['nome','telefone','nascimento','area'].forEach(function(c){if(!perfil[c]&&m[c]){perfil[c]=m[c];alterou=true;}});
-      if(alterou)salvar();
-    });
-  }
-  function ouvirOutrosAparelhos(){
-    if(canal)sb.removeChannel(canal);
-    canal=sb.channel('consultorio-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'consultorio',filter:'user_id=eq.'+uid},function(p){
-      var n=p.new;
-      if(!n||n.device===deviceId)return;
-      aplicarEstado(n.payload);
-      renderTudo();
-      toast('Atualizado a partir de outro aparelho');
-    }).subscribe();
-  }
+    </main>
 
-  /* ====== pesquisa de pacientes (lupa) ====== */
-  var RECENTES_KEY='consultorio-recentes';
-  function lerRecentes(){try{return JSON.parse(localStorage.getItem(RECENTES_KEY)||'[]');}catch(e){return [];}}
-  function guardarRecente(q){
-    q=(q||'').trim();if(!q)return;
-    var r=lerRecentes().filter(function(x){return x!==q;});
-    r.unshift(q);
-    try{localStorage.setItem(RECENTES_KEY,JSON.stringify(r.slice(0,6)));}catch(e){}
-  }
-  function abrirBusca(){
-    $('busca-painel').hidden=false;
-    $('lupa').setAttribute('aria-expanded','true');
-    $('busca-pac').value='';
-    renderBusca('');
-    setTimeout(function(){$('busca-pac').focus();},50);
-  }
-  function fecharBusca(){
-    $('busca-painel').hidden=true;
-    $('lupa').setAttribute('aria-expanded','false');
-  }
-  function renderBusca(q){
-    var res=$('busca-res');
-    q=(q||'').trim();
-    if(!q){
-      var r=lerRecentes(),h='';
-      if(r.length){
-        h+='<div class="rot-busca">Pesquisas recentes</div>';
-        r.forEach(function(x){h+='<button class="item-busca" data-act="recente-usar" data-q="'+esc(x)+'">'+esc(x)+'</button>';});
-        h+='<div class="acoes" style="margin-top:8px"><button class="link" data-act="recentes-limpar">Limpar histórico</button></div>';
-      } else {
-        h='<p class="vazio">Digite o nome, o endereço ou o telefone da paciente. As pesquisas ficam salvas aqui.</p>';
+    <nav class="ilha" aria-label="Navegação">
+      <button class="on" data-act="go" data-v="inicio" data-nav="inicio" aria-label="Início"><svg class="ico"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />
+        </svg><span class="rotulo">Início</span></button>
+      <button data-act="go" data-v="agenda" data-nav="agenda" aria-label="Agenda"><svg class="ico" viewBox="0 0 24 24"
+          aria-hidden="true">
+          <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
+          <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
+        </svg><span class="rotulo">Agenda</span></button>
+      <button data-act="go" data-v="pacientes" data-nav="pacientes" aria-label="Pacientes"><svg class="ico"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
+        </svg><span class="rotulo">Pacientes</span></button>
+      <button data-act="go" data-v="perfil" data-nav="perfil" aria-label="Área da profissional"><svg class="ico"
+          viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2.5" />
+          <circle cx="9" cy="11" r="2" />
+          <path d="M6 16c.5-1.5 1.5-2 3-2s2.5.5 3 2" />
+          <path d="M14 10h4M14 13.5h3" />
+        </svg><span class="rotulo">Perfil</span></button>
+    </nav>
+
+  </div>
+
+  <div id="modal-area"></div>
+  <div id="toast-area"></div>
+
+  <script>
+    (function () {
+      /* ====== CONFIGURAÇÃO DO BANCO (Supabase) ====== */
+      var CONFIG = { url: 'https://kddieszzxyepwzemerix.supabase.co', anon: 'sb_publishable_U-rhuogIZ76CjmvT4mUkig_6tgXDTWR' };
+      var CONFIG_OK = CONFIG.url.indexOf('SEU-PROJETO') < 0;
+
+      var DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+      var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+      var HOJE = new Date(); HOJE.setHours(12, 0, 0, 0);
+
+      /* ====== estado ====== */
+      var perfil = { nome: '', telefone: '', instagram: '', email: '' };
+      var pacientes = [];
+      var agenda = [];
+      var nextId = 100;
+
+      var sb = null, uid = null, emailAtual = '', salvarTimer = null, canal = null, metaUsuario = {};
+      var deviceId = (function () { try { var d = localStorage.getItem('consultorio-dispositivo'); if (!d) { d = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('consultorio-dispositivo', d); } return d; } catch (e) { return 'x' + Math.random(); } })();
+
+      var pilha = [];
+      var S = { view: 'inicio', calMes: new Date(HOJE.getFullYear(), HOJE.getMonth(), 1), agMode: 'semana', agMes: new Date(HOJE.getFullYear(), HOJE.getMonth(), 1), agSel: key(HOJE), agSemana: HOJE, pacId: null, busca: '' };
+
+      function exemplos() {
+        var m = metaUsuario || {};
+        return { perfil: { nome: m.nome || '', telefone: m.telefone || '', nascimento: m.nascimento || '', area: m.area || '', instagram: '', registro: '', endereco: '', outros: '' }, pacientes: [], agenda: [], nextId: 100 };
       }
-      res.innerHTML=h;
-      return;
-    }
-    var ql=q.toLowerCase(),qd=digits(q);
-    var lista=pacientes.filter(function(p){
-      return (p.nome+' '+p.end).toLowerCase().indexOf(ql)>=0||(qd&&String(p.tel).indexOf(qd)>=0);
-    });
-    res.innerHTML=lista.length?lista.map(function(p){
-      return '<button class="item-busca" data-act="busca-abrir" data-id="'+p.id+'"><span class="nome">'+esc(p.nome)+'</span><span class="detalhe">'+esc(p.end)+(p.tel?' · '+esc(fmtTel(p.tel)):'')+'</span></button>';
-    }).join(''):'<p class="vazio">Nenhum paciente encontrado.</p>';
-  }
-  $('busca-pac').addEventListener('input',function(){renderBusca(this.value);});
-  document.addEventListener('click',function(e){
-    if(!$('busca-painel').hidden&&!e.target.closest('.topo-app'))fecharBusca();
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&!$('busca-painel').hidden)fecharBusca();
-  });
 
-  /* ====== foto de perfil ====== */
-  function renderAvatares(){
-    var ini=(perfil.nome||'').split(' ').filter(Boolean).slice(0,2).map(function(x){return x.charAt(0);}).join('').toUpperCase()||'•';
-    ['av-aside','av-topo','p-avatar'].forEach(function(id){
-      var e=$(id);if(!e)return;
-      e.textContent='';
-      if(perfil.foto){var img=document.createElement('img');img.src=perfil.foto;img.alt='Foto de perfil';e.appendChild(img);}
-      else e.textContent=ini;
-    });
-    if($('foto-remover'))$('foto-remover').hidden=!perfil.foto;
-  }
-
-  $('foto-input').addEventListener('change',function(){
-    var f=this.files&&this.files[0];
-    this.value='';
-    if(!f)return;
-    if(!/^image\//.test(f.type)){toast('Escolha um arquivo de imagem.');return;}
-    if(f.size>12*1024*1024){toast('Essa imagem é muito grande. Escolha outra.');return;}
-    var url=URL.createObjectURL(f);
-    var img=new Image();
-    img.onload=function(){
-      var L=256,c=document.createElement('canvas');c.width=L;c.height=L;
-      var m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;
-      c.getContext('2d').drawImage(img,sx,sy,m,m,0,0,L,L);
-      perfil.foto=c.toDataURL('image/jpeg',0.85);
-      URL.revokeObjectURL(url);
-      renderAvatares();
-      salvar();
-      toast('Foto atualizada.');
-    };
-    img.onerror=function(){toast('Não foi possível abrir esta imagem.');};
-    img.src=url;
-  });
-
-  /* ====== modo escuro (por aparelho) ====== */
-  function aplicarTema(escuro){
-    document.body.classList.toggle('escuro',escuro);
-    document.documentElement.classList.toggle('escuro',escuro);
-    document.documentElement.style.colorScheme=escuro?'dark':'light';
-    $('tema-switch').checked=escuro;
-
-    /* Solicita ao Android/Chrome a mesma cor de tema usada no fundo do aplicativo. */
-    var metaTema=document.querySelector('meta[name="theme-color"]');
-    if(metaTema)metaTema.setAttribute('content',escuro?'#262624':'#FFFFFF');
-    var metaApple=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-    if(metaApple)metaApple.setAttribute('content',escuro?'black-translucent':'default');
-
-    try{localStorage.setItem('consultorio-tema',escuro?'escuro':'claro');}catch(e){}
-  }
-  $('tema-switch').addEventListener('change',function(){aplicarTema(this.checked);});
-  try{aplicarTema(localStorage.getItem('consultorio-tema')==='escuro');}catch(e){aplicarTema(false);}
-
-  /* ====== navegação ====== */
-  function go(v,semPilha){
-    if(!semPilha&&S.view!==v)pilha.push(S.view);
-    S.view=v;
-    document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
-    document.querySelectorAll('[data-nav]').forEach(function(b){b.classList.toggle('on',b.dataset.nav===v);});
-    if(v==='inicio')renderHome();
-    if(v==='agenda')renderAgenda();
-    if(v==='pacientes')renderPacientes();
-    if(v==='perfil')renderPerfil();
-    window.scrollTo(0,0);
-  }
-
-  /* ====== calendário ====== */
-  function calHtml(mes,selKey,acao){
-    var first=new Date(mes.getFullYear(),mes.getMonth(),1);
-    var start=addDays(first,-((first.getDay()+6)%7));
-    var h='';
-    DIAS.forEach(function(d){h+='<div class="wd">'+d+'</div>';});
-    for(var i=0;i<42;i++){
-      var d=addDays(start,i),k=key(d);
-      var tem=agenda.some(function(a){return a.d===k;});
-      var cls='dia'+(d.getMonth()!==mes.getMonth()?' out':'')+(k===key(HOJE)?' hoje':'')+(k===selKey?' sel':'');
-      h+='<button class="'+cls+'" data-act="'+acao+'" data-k="'+k+'" aria-label="'+d.getDate()+(tem?', tem atendimento':'')+'">'+d.getDate()+(tem?'<i class="dot"></i>':'')+'</button>';
-    }
-    return h;
-  }
-
-  function renderHome(){
-    var agora=new Date(),hr=agora.getHours();
-    var primeiro=(perfil.nome||'').trim().split(/\s+/)[0]||'';
-    $('home-saud').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+(primeiro?', '+primeiro:'');
-    var dt=agora.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-    $('home-data').textContent=dt.charAt(0).toUpperCase()+dt.slice(1);
-    $('cal-titulo').textContent=MESES[S.calMes.getMonth()]+' de '+S.calMes.getFullYear();
-    $('cal-home').innerHTML=calHtml(S.calMes,key(HOJE),'cal-dia');
-    renderProx();
-    renderLembrete();
-    $('pac-home').innerHTML=sortPacientes().slice(0,3).map(function(p){
-      return '<div class="linha" data-act="pac-abrir" data-id="'+p.id+'"><div class="info"><span class="nome">'+esc(p.nome)+'</span><div class="detalhe">'+esc(p.end)+'</div></div><span class="dt">'+esc(fmtTel(p.tel))+'</span></div>';
-    }).join('')||'<p class="vazio">Nenhum paciente cadastrado.</p>';
-  }
-
-  /* ====== próximos atendimentos (passam sozinhos) ====== */
-  var proxIdx=0,proxLista=[];
-  function renderProx(){
-    proxLista=ordenada(agenda.filter(function(a){return !realizado(a);})).slice(0,8);
-    if(proxIdx>=proxLista.length)proxIdx=0;
-    var box=$('prox');
-    if(!proxLista.length){box.innerHTML='<p class="vazio">Nenhum atendimento marcado.</p>';return;}
-    var a=proxLista[proxIdx],p=pac(a.p);
-    var h='<div class="prox-item" data-act="ag-ver" data-id="'+a.id+'" role="button" tabindex="0"><div class="info"><span class="nome">'+esc(p?p.nome:'')+'</span><div class="detalhe">'+a.t+' · '+esc(a.tipo)+'</div></div><span class="dt">'+fmtDia(a.d)+'</span></div>';
-    if(proxLista.length>1){
-      h+='<div class="prox-pontos">'+proxLista.map(function(x,i){
-        return '<button class="ponto'+(i===proxIdx?' on':'')+'" data-act="prox-ir" data-i="'+i+'" aria-label="Atendimento '+(i+1)+'"></button>';
-      }).join('')+'</div>';
-    }
-    box.innerHTML=h;
-  }
-  function renderLembrete(){
-    var n=pendentes().length,box=$('lembrete');
-    if(!n){box.hidden=true;box.innerHTML='';return;}
-    box.hidden=false;
-    box.innerHTML='<div class="topo-linha" style="margin:0"><div><strong>'+n+' atendimento'+(n>1?'s':'')+' sem ficha</strong><div class="detalhe" style="margin-top:2px">Preencher é opcional, mas ajuda a lembrar a evolução.</div></div><button class="btn sec pequeno" data-act="ficha-pendente">Preencher</button></div>';
-  }
-  setInterval(function(){
-    if(proxLista.length>1){proxIdx=(proxIdx+1)%proxLista.length;renderProx();}
-  },5000);
-  setInterval(function(){
-    renderProx();
-    renderLembrete();
-  },60000);
-
-  /* ====== agenda ====== */
-  function renderAgenda(){
-    var semana=S.agMode==='semana';
-    document.querySelectorAll('[data-act="ag-sem"]').forEach(function(b){b.setAttribute('aria-pressed',String(semana));});
-    document.querySelectorAll('[data-act="ag-mes"]').forEach(function(b){b.setAttribute('aria-pressed',String(!semana));});
-    var corpo=$('ag-corpo');
-    if(!semana){
-      $('ag-titulo').textContent=MESES[S.agMes.getMonth()]+' de '+S.agMes.getFullYear();
-      corpo.innerHTML='<div class="cal">'+calHtml(S.agMes,S.agSel,'ag-dia')+'</div>';
-    } else {
-      var seg=mondayOf(S.agSemana),dom=addDays(seg,6);
-      $('ag-titulo').textContent=fmtDia(key(seg))+' a '+fmtDia(key(dom))+'/'+dom.getFullYear();
-      var h='';
-      for(var i=0;i<7;i++){
-        var d=addDays(seg,i),k=key(d),lista=diaAtend(k);
-        h+='<div class="dia-sec'+(k===S.agSel?' ativo':'')+'" data-act="ag-dia" data-k="'+k+'" role="button" tabindex="0" aria-label="'+DIAS[i]+', '+fmtDia(k)+'">'+
-          '<div class="hdr">'+DIAS[i]+', '+fmtDia(k)+(lista.length?' · '+lista.length+' atendimento'+(lista.length>1?'s':''):'')+'</div>';
-        if(!lista.length)h+='<div class="vazio">Sem atendimentos</div>';
-        lista.forEach(function(a){
-          var p=pac(a.p);
-          h+='<div class="item-clicavel" data-act="ag-ver" data-id="'+a.id+'"><div class="linha" style="padding:6px 8px;border:0"><span>'+a.t+' · '+esc(p?p.nome:'')+'</span><span class="dt">'+esc(a.tipo)+'</span></div></div>';
-        });
-        h+='</div>';
-      }
-      corpo.innerHTML=h;
-    }
-    renderPainelDia();
-  }
-
-  function renderPainelDia(){
-    var d=parseKey(S.agSel);
-    var lista=diaAtend(S.agSel);
-    var h='<h2>'+DIAS[(d.getDay()+6)%7]+', '+d.getDate()+' de '+MESES[d.getMonth()]+'</h2>';
-    if(!lista.length)h+='<p class="vazio">Nenhum atendimento neste dia.</p>';
-    lista.forEach(function(a){
-      var p=pac(a.p),real=realizado(a);
-      h+='<div class="item-clicavel" data-act="'+(real?'ficha-atend':'ag-ver')+'" data-id="'+a.id+'"><div class="linha"><div class="info"><span class="nome">'+a.t+' · '+esc(p?p.nome:'')+'</span><div class="detalhe">'+esc(a.tipo)+'</div></div>'+tagHtml(a)+'</div></div>';
-    });
-    h+='<h2 style="margin-top:18px">Novo atendimento</h2>';
-    if(!pacientes.length){
-      h+='<p class="vazio">Cadastre um paciente antes de agendar.</p>';
-    } else {
-      h+=camposAtend(null,S.agSel,'tipos-painel');
-      h+='<div class="acoes"><button class="btn ouro" data-act="atend-salvar" data-id="">Agendar</button></div>';
-      h+='<div class="msg" id="ag-msg" aria-live="polite"></div>';
-    }
-    $('ag-painel').innerHTML=h;
-  }
-
-  var TIPOS=['Fisioterapia','Acupuntura','Laserterapia'];
-  function tiposHtml(sel,id){
-    sel=(sel||'').toLowerCase();
-    return '<div class="campo" style="margin-bottom:6px">Tipo de atendimento (pode marcar mais de um)</div><div class="tipos" id="'+id+'">'+
-      TIPOS.map(function(t){
-        var on=sel.indexOf(t.slice(0,4).toLowerCase())>=0;
-        return '<label class="tipo-chip"><input type="checkbox" value="'+t+'"'+(on?' checked':'')+'><span>'+t+'</span></label>';
-      }).join('')+'</div>';
-  }
-  function lerTipos(){
-    var g=$('modal-area').querySelector('.modal .tipos')||$('ag-painel').querySelector('.tipos');
-    if(!g)return '';
-    return [].map.call(g.querySelectorAll('input:checked'),function(i){return i.value;}).join(', ');
-  }
-  function camposAtend(a,dia,idTipos){
-    var pid=a?a.p:S.pacId;
-    return '<label class="campo">Paciente<select id="at-pac">'+pacientes.map(function(p){return '<option value="'+p.id+'"'+(pid===p.id?' selected':'')+'>'+esc(p.nome)+'</option>';}).join('')+'</select></label>'+
-      '<label class="campo">Data<input type="date" id="at-data" value="'+(a?a.d:dia)+'"></label>'+
-      '<label class="campo">Horário<input type="time" id="at-hora" value="'+(a?a.t:'09:00')+'"></label>'+
-      tiposHtml(a?a.tipo:'Fisioterapia',idTipos)+
-      '<label class="campo">Observações<input type="text" maxlength="300" id="at-obs" value="'+esc(a?a.obs:'')+'" placeholder="Opcional"></label>';
-  }
-
-  /* ====== pacientes ====== */
-  function renderPacientes(){
-    var q=(S.busca||'').toLowerCase().trim();
-    var lista=sortPacientes().filter(function(p){
-      return !q||(p.nome+' '+p.end+' '+p.tel).toLowerCase().indexOf(q)>=0;
-    });
-    if(!lista.length){$('lista-pac').innerHTML='<p class="vazio">'+(pacientes.length?'Nenhum paciente encontrado.':'Nenhum paciente cadastrado. Use o botão + para adicionar.')+'</p>';return;}
-    $('lista-pac').innerHTML=lista.map(function(p){
-      return '<div class="linha" data-act="pac-abrir" data-id="'+p.id+'">'+
-        '<div class="info"><span class="nome">'+esc(p.nome)+'</span>'+
-        '<div class="detalhe">'+esc([p.end,fmtTel(p.tel)].filter(Boolean).join(' · ')||'Sem endereço nem telefone')+'</div></div>'+
-        '<div class="more"><button data-act="pac-menu" data-id="'+p.id+'" aria-label="Mais opções de '+esc(p.nome)+'" aria-haspopup="true">⋮</button>'+
-        '<div class="menu-op" hidden id="menu-'+p.id+'">'+
-          '<button data-act="pac-abrir" data-id="'+p.id+'">Ver ficha</button>'+
-          '<button data-act="pac-editar" data-id="'+p.id+'">Editar</button>'+
-          '<button class="perigo" data-act="pac-remover" data-id="'+p.id+'">Remover paciente</button>'+
-        '</div></div></div>';
-    }).join('');
-  }
-
-  function renderFicha(){
-    var p=pac(S.pacId);
-    if(!p){go('pacientes');return;}
-    var at=atendimentosDe(p.id).slice().reverse();
-    var h='<div class="topo-linha"><div><h1>'+esc(p.nome)+'</h1><p class="sub" style="margin:0">Ficha do paciente</p></div><button class="btn sec pequeno" data-act="go" data-v="pacientes">Voltar</button></div>';
-    h+='<div class="card">';
-    h+='<div class="ficha-linha"><b>Nome</b><span>'+esc(p.nome)+'</span></div>';
-    h+='<div class="ficha-linha"><b>Endereço</b><span>'+esc(p.end||'Não informado')+'</span></div>';
-    h+='<div class="ficha-linha"><b>Telefone</b><span>'+esc(p.tel?fmtTel(p.tel):'Não informado')+'</span></div>';
-    h+='<div class="acoes-pac">'+
-      (p.tel?'<a class="btn ouro" href="'+waLink(p.tel)+'" target="_blank" rel="noopener">Abrir no WhatsApp</a>':'')+
-      (p.tel?'<a class="btn sec" href="tel:+'+(digits(p.tel).length<=11?'55'+digits(p.tel):digits(p.tel))+'">Ligar</a>':'')+
-      '<button class="btn sec" data-act="pac-editar" data-id="'+p.id+'">Editar</button>'+
-      '<button class="btn perigo-sec" data-act="pac-remover" data-id="'+p.id+'">Remover paciente</button>'+
-    '</div></div>';
-    h+='<div class="card"><div class="topo-linha"><h2 style="margin:0">Atendimentos</h2><button class="btn pequeno" data-act="agendar-para" data-id="'+p.id+'">Agendar</button></div>';
-    if(!at.length)h+='<p class="vazio">Nenhum atendimento registrado.</p>';
-    at.forEach(function(a){
-      var real=realizado(a);
-      h+='<div class="item-clicavel" data-act="'+(real?'ficha-atend':'ag-ver')+'" data-id="'+a.id+'"><div class="linha">'+
-        '<div class="info"><span class="nome">'+esc(a.tipo)+'</span><div class="detalhe">'+a.t+(a.obs?' · '+esc(a.obs):'')+'</div></div>'+
-        '<span class="dt">'+fmtDia(a.d)+'</span>'+
-        tagHtml(a)+
-      '</div></div>';
-    });
-    h+='</div>';
-    $('ficha').innerHTML=h;
-  }
-
-  /* ====== área da profissional ====== */
-  function renderPerfil(){
-    var nome=perfil.nome||'Seu nome';
-    var iniciais=nome.split(' ').filter(Boolean).slice(0,2).map(function(s){return s[0];}).join('').toUpperCase();
-    renderAvatares();
-    $('p-nome').textContent=nome;
-    var linhas=[];
-    if(perfil.area)linhas.push(perfil.area);
-    if(perfil.nascimento){var nasc=new Date(perfil.nascimento+'T12:00:00');linhas.push('Nascimento: '+nasc.toLocaleDateString('pt-BR'));}
-    if(perfil.telefone)linhas.push(fmtTel(perfil.telefone));
-    if(instaHandle(perfil.instagram))linhas.push('@'+instaHandle(perfil.instagram));
-    $('p-dados').textContent=linhas.length?linhas.join(' · '):'Complete seus dados profissionais';
-    $('p-f-nome').value=perfil.nome;
-    $('p-f-tel').value=fmtTel(perfil.telefone);
-    $('p-f-insta').value=perfil.instagram?'@'+instaHandle(perfil.instagram):'';
-    $('p-f-reg').value=perfil.registro||'';
-    $('p-f-endc').value=perfil.endereco||'';
-    $('p-f-outros').value=perfil.outros||'';
-    $('p-email').textContent=emailAtual?'Conta: '+emailAtual:'';
-  }
-
-  /* ====== modal ====== */
-  function abrirModal(titulo,corpoHtml,botoes,onOpen){
-    $('modal-area').innerHTML='<div class="modal-fundo" data-act="modal-fundo"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-tit"><h2 id="modal-tit">'+esc(titulo)+'</h2>'+corpoHtml+'<div class="msg erro" id="modal-msg" aria-live="polite"></div><div class="acoes">'+botoes+'</div></div></div>';
-    if(onOpen)onOpen();
-  }
-  function fecharModal(){$('modal-area').innerHTML='';}
-
-  function confirmar(texto,rotuloOk,onOk){
-    abrirModal('Confirmar','<p>'+esc(texto)+'</p>',
-      '<button class="btn sec" data-act="modal-fechar">Cancelar</button><button class="btn perigo" id="modal-ok">'+esc(rotuloOk)+'</button>',
-      function(){ $('modal-ok').addEventListener('click',function(){fecharModal();onOk();}); });
-  }
-
-  function formPaciente(p){
-    var edit=!!p;
-    var corpo='<label class="campo">Nome<input type="text" maxlength="80" id="pf-nome" value="'+esc(edit?p.nome:'')+'" placeholder="Nome completo"></label>'+
-      '<label class="campo">Endereço (opcional)<input type="text" maxlength="120" id="pf-end" value="'+esc(edit?p.end:'')+'" placeholder="Rua, número, bairro, cidade"></label>'+
-      '<label class="campo">Telefone com DDD (opcional)<input type="tel" id="pf-tel" value="'+esc(edit?fmtTel(p.tel):'')+'" placeholder="(51) 99999-9999"></label>';
-    abrirModal(edit?'Editar paciente':'Novo paciente',corpo,
-      '<button class="btn sec" data-act="modal-fechar">Cancelar</button><button class="btn ouro" data-act="pac-salvar" data-id="'+(edit?p.id:'')+'">Salvar</button>',
-      function(){ $('pf-nome').focus(); });
-  }
-
-  function formAtend(a,dia){
-    var edit=!!a;
-    abrirModal(edit?'Editar atendimento':'Novo atendimento',camposAtend(a,dia,'tipos-modal'),
-      (edit?'<button class="btn perigo-sec" data-act="ag-cancelar" data-id="'+a.id+'">Cancelar atendimento</button>':'')+
-      '<button class="btn sec" data-act="modal-fechar">Voltar</button><button class="btn ouro" data-act="atend-salvar" data-id="'+(edit?a.id:'')+'">Salvar</button>');
-  }
-
-  function fichaHtml(a){
-    var p=pac(a.p),f=a.ficha;
-    if(!f)return '<p class="vazio">Ficha ainda não preenchida.</p>';
-    return '<div class="ficha-linha"><b>Paciente</b><span>'+esc(p?p.nome:'')+'</span></div>'+
-      '<div class="ficha-linha"><b>Data</b><span>'+fmtDia(a.d)+' às '+a.t+'</span></div>'+
-      '<div class="ficha-linha"><b>Tipo</b><span>'+esc(a.tipo)+'</span></div>'+
-      '<div class="ficha-bloco"><b>Queixa</b>'+esc(f.queixa)+'</div>'+
-      '<div class="ficha-bloco"><b>Técnicas realizadas</b>'+esc(f.tec)+'</div>'+
-      (f.pontos?'<div class="ficha-bloco"><b>Pontos</b>'+esc(f.pontos)+'</div>':'')+
-      '<div class="ficha-bloco"><b>Evolução</b>'+esc(f.evo)+'</div>'+
-      '<div class="ficha-bloco"><b>Orientações ao paciente</b>'+esc(f.orient)+'</div>'+
-      '<div class="ficha-bloco"><b>Próxima conduta</b>'+esc(f.prox)+'</div>'+
-      (a.obs?'<div class="ficha-bloco"><b>Observações</b>'+esc(a.obs)+'</div>':'');
-  }
-
-  function openFicha(a){
-    var p=pac(a.p);
-    abrirModal('Ficha do atendimento',
-      '<p class="exemplo">Registro feito pela profissional após a sessão.</p>'+fichaHtml(a),
-      '<button class="btn sec" data-act="ficha-editar" data-id="'+a.id+'">Editar ficha</button><button class="btn sec" data-act="pac-abrir" data-id="'+(p?p.id:'')+'">Abrir paciente</button><button class="btn" data-act="modal-fechar">Fechar</button>');
-  }
-
-  /* ====== pacientes por atendimento mais recente ====== */
-  function ultimoAtendimento(pid){
-    var d='';
-    agenda.forEach(function(a){ if(a.p===pid&&(realizado(a)||a.d<=key(HOJE))&&a.d>d)d=a.d; });
-    return d;
-  }
-  function sortPacientes(){
-    return pacientes.slice().sort(function(x,y){
-      var a=ultimoAtendimento(x.id),b=ultimoAtendimento(y.id);
-      if(a!==b)return a<b?1:-1;
-      return x.nome.localeCompare(y.nome,'pt-BR');
-    });
-  }
-
-  /* ====== atendimento feito na hora (sem agendamento) ====== */
-  function atendAgora(){
-    var opts=pacientes.map(function(p){return '<option value="'+p.id+'">'+esc(p.nome)+'</option>';}).join('')+
-      '<option value="novo">+ Nova pessoa</option>';
-    var corpo='<label class="campo">Quem foi atendida?<select id="aa-pac">'+opts+'</select></label>'+
-      '<div id="aa-novo" hidden>'+
-        '<label class="campo">Nome<input type="text" id="aa-nome" maxlength="80" placeholder="Nome completo"></label>'+
-        '<label class="campo">Endereço (opcional)<input type="text" id="aa-end" maxlength="120" placeholder="Rua, número, bairro, cidade"></label>'+
-        '<label class="campo">Telefone com DDD (opcional)<input type="tel" id="aa-tel" placeholder="(51) 99999-9999"></label>'+
-      '</div>'+
-      tiposHtml('Fisioterapia','tipos-agora');
-    abrirModal('Atendimento agora',corpo,
-      '<button class="btn sec" data-act="modal-fechar">Cancelar</button><button class="btn ouro" data-act="atend-agora-ok">Continuar para a ficha</button>',
-      function(){
-        var sel=$('aa-pac');
-        if(!pacientes.length)sel.value='novo';
-        $('aa-novo').hidden=sel.value!=='novo';
-        sel.addEventListener('change',function(){$('aa-novo').hidden=sel.value!=='novo';});
-      });
-  }
-
-  function abrirFichaEditor(a){
-    var f=a.ficha||{};
-    var corpo='<p class="exemplo">Registre o que foi feito. Pode ser resumido e você edita depois.</p>'+
-      '<label class="campo">Queixa<textarea id="fe-queixa" maxlength="500" style="display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--texto);font:inherit;min-height:60px">'+esc(f.queixa||'')+'</textarea></label>'+
-      '<label class="campo">Técnicas realizadas<input type="text" id="fe-tec" maxlength="200" value="'+esc(f.tec||'')+'"></label>'+
-      '<label class="campo">Pontos (acupuntura)<input type="text" id="fe-pontos" maxlength="200" value="'+esc(f.pontos||'')+'"></label>'+
-      '<label class="campo">Evolução<textarea id="fe-evo" maxlength="800" style="display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--texto);font:inherit;min-height:70px">'+esc(f.evo||'')+'</textarea></label>'+
-      '<label class="campo">Orientações ao paciente<textarea id="fe-orient" maxlength="500" style="display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--texto);font:inherit;min-height:60px">'+esc(f.orient||'')+'</textarea></label>'+
-      '<label class="campo">Próxima conduta<select id="fe-prox">'+
-        [['7','Reavaliar em 7 dias'],['14','Reavaliar em 14 dias'],['21','Reavaliar em 21 dias'],['30','Reavaliar em 30 dias'],['0','Sem reavaliação marcada']]
-        .map(function(o){return '<option value="'+o[0]+'"'+((f.proxDias||'7')===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+
-      '</select></label>'+
-      '<label class="campo">Observações<input type="text" id="fe-obs" maxlength="300" value="'+esc(a.obs||'')+'" placeholder="Opcional"></label>';
-    abrirModal('Ficha do atendimento',corpo,
-      '<button class="btn sec" data-act="modal-fechar">Cancelar</button><button class="btn ouro" data-act="ficha-salvar" data-id="'+a.id+'">Salvar ficha</button>');
-  }
-
-  /* ====== renderização geral ====== */
-  function renderTudo(){
-    renderHome();
-    renderAgenda();
-    renderPacientes();
-    renderPerfil();
-    if(S.view==='paciente')renderFicha();
-  }
-
-  /* ====== ações ====== */
-  var MUTACOES=['atend-salvar','pac-salvar','perfil-salvar'];
-
-  function act(name,el,ev){
-    var id=el.dataset.id?+el.dataset.id:null;
-    switch(name){
-      case 'go': go(el.dataset.v); break;
-      case 'voltar': go(pilha.pop()||'inicio',true); break;
-      case 'agendar-para':
-        S.pacId=id; S.agMode='semana'; S.agSel=key(HOJE); S.agSemana=HOJE; go('agenda'); break;
-      case 'cal-ant': S.calMes=new Date(S.calMes.getFullYear(),S.calMes.getMonth()-1,1); renderHome(); break;
-      case 'cal-prox': S.calMes=new Date(S.calMes.getFullYear(),S.calMes.getMonth()+1,1); renderHome(); break;
-      case 'cal-dia': S.agSel=el.dataset.k; S.agSemana=parseKey(S.agSel); S.agMes=parseKey(S.agSel); S.agMode='semana'; go('agenda'); break;
-      case 'ag-sem': S.agMode='semana'; S.agSemana=parseKey(S.agSel); renderAgenda(); break;
-      case 'ag-mes': S.agMode='mes'; S.agMes=new Date(parseKey(S.agSel).getFullYear(),parseKey(S.agSel).getMonth(),1); renderAgenda(); break;
-      case 'ag-ant':
-        if(S.agMode==='mes')S.agMes=new Date(S.agMes.getFullYear(),S.agMes.getMonth()-1,1);
-        else S.agSemana=addDays(S.agSemana,-7);
-        renderAgenda(); break;
-      case 'ag-prox':
-        if(S.agMode==='mes')S.agMes=new Date(S.agMes.getFullYear(),S.agMes.getMonth()+1,1);
-        else S.agSemana=addDays(S.agSemana,7);
-        renderAgenda(); break;
-      case 'ag-dia': S.agSel=el.dataset.k; S.agSemana=parseKey(S.agSel); renderAgenda(); break;
-      case 'atend-salvar': {
-        var msgEl=$('modal-msg')||$('ag-msg');
-        var R=$('modal-area').querySelector('.modal')?$('modal-area'):$('ag-painel');
-        var pid=+R.querySelector('#at-pac').value,data=R.querySelector('#at-data').value,hora=R.querySelector('#at-hora').value,obs=R.querySelector('#at-obs').value.trim();
-        var tipo=lerTipos();
-        if(!data||!hora){msgEl.className='msg erro';msgEl.textContent='Escolha a data e o horário.';break;}
-        if(!tipo){msgEl.className='msg erro';msgEl.textContent='Escolha pelo menos um tipo de atendimento.';break;}
-        var editando=id?atendPorId(id):null;
-        if(editando){
-          editando.p=pid;editando.d=data;editando.t=hora;editando.tipo=tipo;editando.obs=obs;
-          fecharModal();
-        } else {
-          agenda.push({id:nextId++,d:data,t:hora,p:pid,tipo:tipo,obs:obs,ficha:null});
-          var m=$('ag-msg');
-          if(m){m.className='msg';m.textContent='Atendimento agendado.';}
+      function $(id) { return document.getElementById(id); }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      function key(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+      function parseKey(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+      function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+      function mondayOf(d) { return addDays(d, -((d.getDay() + 6) % 7)); }
+      function fmtDia(k) { var p = k.split('-'); return p[2] + '/' + p[1]; }
+      function pac(id) { for (var i = 0; i < pacientes.length; i++)if (pacientes[i].id === id) return pacientes[i]; return null; }
+      function digits(t) { return String(t || '').replace(/\D/g, ''); }
+      function fmtTel(t) { var d = digits(t); if (d.length === 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7); if (d.length === 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6); return t || ''; }
+      function waLink(t) { var d = digits(t); if (d.length <= 11) d = '55' + d; return 'https://wa.me/' + d; }
+      function instaHandle(i) { return String(i || '').replace(/^@/, '').trim(); }
+      function ordenada(lista) { return lista.slice().sort(function (a, b) { return a.d === b.d ? (a.t < b.t ? -1 : a.t > b.t ? 1 : 0) : (a.d < b.d ? -1 : 1); }); }
+      function atendimentosDe(pid) { return ordenada(agenda.filter(function (a) { return a.p === pid; })); }
+      function diaAtend(k) { return ordenada(agenda.filter(function (a) { return a.d === k; })); }
+      function realizado(a) {
+        if (a.realizado === true) return true;
+        var agora = new Date(), hoje = key(agora);
+        if (a.d < hoje) return true;
+        if (a.d === hoje) {
+          var h = a.t.split(':');
+          var inicio = new Date(agora); inicio.setHours(+h[0], +h[1], 0, 0);
+          return agora.getTime() - inicio.getTime() >= 2 * 60 * 60 * 1000;
         }
-        S.agSel=data; S.agSemana=parseKey(data); S.agMes=parseKey(data);
-        if(S.view==='agenda')renderAgenda(); else if(S.view==='paciente')renderFicha(); else renderHome();
-        break;
+        return false;
       }
-      case 'ag-ver': {
-        var a=atendPorId(id);
-        if(!a)break;
-        if(realizado(a)){openFicha(a);break;}
-        var p=pac(a.p);
-        abrirModal('Atendimento',
-          '<div class="ficha-linha"><b>Paciente</b><span>'+esc(p?p.nome:'')+'</span></div>'+
-          '<div class="ficha-linha"><b>Data</b><span>'+fmtDia(a.d)+' às '+a.t+'</span></div>'+
-          '<div class="ficha-linha"><b>Tipo</b><span>'+esc(a.tipo)+'</span></div>'+
-          '<div class="ficha-linha"><b>Endereço</b><span>'+esc(p?p.end:'')+'</span></div>'+
-          '<div class="ficha-linha"><b>Observações</b><span>'+esc(a.obs||'Nenhuma')+'</span></div>',
-          '<button class="btn perigo-sec" data-act="ag-cancelar" data-id="'+a.id+'">Cancelar agendamento</button><button class="btn sec" data-act="ag-editar" data-id="'+a.id+'">Editar</button><button class="btn sec" data-act="pac-editar" data-id="'+(p?p.id:'')+'">Editar endereço</button><button class="btn" data-act="modal-fechar">Fechar</button>');
-        break;
+      function tagHtml(a) {
+        if (!realizado(a)) return '<span class="tag agendado">Agendado</span>';
+        return a.ficha ? '<span class="tag">Ficha</span>' : '<span class="tag agendado">Falta ficha</span>';
       }
-      case 'ag-editar': {
-        var ea=atendPorId(id);
-        if(ea)formAtend(ea,null);
-        break;
+      function pendentes() {
+        return ordenada(agenda.filter(function (a) { return realizado(a) && !a.ficha; }));
       }
-      case 'ag-cancelar':
-        confirmar('Cancelar este atendimento?','Cancelar atendimento',function(){
-          agenda=agenda.filter(function(x){return x.id!==id;});
-          salvar();
-          if(S.view==='agenda')renderAgenda(); else if(S.view==='paciente')renderFicha(); else renderHome();
+      function atendPorId(id) { for (var i = 0; i < agenda.length; i++)if (agenda[i].id === id) return agenda[i]; return null; }
+
+      function toast(texto) {
+        var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = texto;
+        $('toast-area').innerHTML = ''; $('toast-area').appendChild(t);
+        setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 3800);
+      }
+
+      /* ====== sincronização entre aparelhos ====== */
+      function estadoAtual() { return { perfil: { nome: perfil.nome, telefone: perfil.telefone, instagram: perfil.instagram, registro: perfil.registro || '', endereco: perfil.endereco || '', outros: perfil.outros || '', nascimento: perfil.nascimento || '', area: perfil.area || '', foto: perfil.foto || '' }, pacientes: pacientes, agenda: agenda, nextId: nextId }; }
+      function aplicarEstado(e) {
+        e = e || {};
+        perfil = Object.assign({ nome: '', telefone: '', instagram: '', email: emailAtual }, e.perfil || {});
+        pacientes = e.pacientes || [];
+        agenda = e.agenda || [];
+        nextId = e.nextId || 100;
+      }
+      function salvar() {
+        if (!sb || !uid) return;
+        clearTimeout(salvarTimer);
+        salvarTimer = setTimeout(function () {
+          sb.from('consultorio').upsert({ user_id: uid, payload: estadoAtual(), device: deviceId, updated_at: new Date().toISOString() })
+            .then(function (r) { if (r.error) toast('Não foi possível salvar. Verifique a conexão.'); });
+        }, 300);
+      }
+      function novaConta() {
+        var m = metaUsuario || {};
+        return { perfil: { nome: m.nome || '', telefone: m.telefone || '', nascimento: m.nascimento || '', area: m.area || '', instagram: '', registro: '', endereco: '', outros: '' }, pacientes: [], agenda: [], nextId: 100 };
+      }
+      function carregarDados() {
+        return sb.from('consultorio').select('payload').eq('user_id', uid).maybeSingle().then(function (r) {
+          if (r.error) { toast('Não foi possível carregar os dados.'); aplicarEstado(novaConta()); return; }
+          if (!r.data) { aplicarEstado(novaConta()); salvar(); return; }
+          aplicarEstado(r.data.payload);
+          var m = metaUsuario || {}, alterou = false;
+          ['nome', 'telefone', 'nascimento', 'area'].forEach(function (c) { if (!perfil[c] && m[c]) { perfil[c] = m[c]; alterou = true; } });
+          if (alterou) salvar();
         });
-        break;
-      case 'ficha-atend': {
-        var fa=atendPorId(id);
-        if(fa)openFicha(fa);
-        break;
       }
-      case 'pac-novo': formPaciente(null); break;
-      case 'pac-abrir': S.pacId=id; closeMenus(); fecharModal(); go('paciente'); renderFicha(); break;
-      case 'pac-editar': closeMenus(); formPaciente(pac(id)); break;
-      case 'pac-menu': {
-        var menu=$('menu-'+id);
-        var abriu=menu.hidden;
-        closeMenus();
-        menu.hidden=!abriu;
-        break;
+      function ouvirOutrosAparelhos() {
+        if (canal) sb.removeChannel(canal);
+        canal = sb.channel('consultorio-' + uid).on('postgres_changes', { event: '*', schema: 'public', table: 'consultorio', filter: 'user_id=eq.' + uid }, function (p) {
+          var n = p.new;
+          if (!n || n.device === deviceId) return;
+          aplicarEstado(n.payload);
+          renderTudo();
+          toast('Atualizado a partir de outro aparelho');
+        }).subscribe();
       }
-      case 'pac-salvar': {
-        var nome=$('pf-nome').value.trim(),end=$('pf-end').value.trim(),tel=digits($('pf-tel').value),pf=$('modal-msg');
-        if(!nome){pf.textContent='Digite o nome do paciente.';break;}
-        if(tel&&(tel.length<10||tel.length>11)){pf.textContent='Telefone com DDD (10 ou 11 números), ou deixe em branco.';break;}
-        if(id){var ex=pac(id);ex.nome=nome;ex.end=end;ex.tel=tel;}
-        else pacientes.push({id:nextId++,nome:nome,end:end,tel:tel});
-        fecharModal();
-        if(S.view==='paciente')renderFicha(); else go('pacientes');
-        break;
+
+      /* ====== pesquisa de pacientes (lupa) ====== */
+      var RECENTES_KEY = 'consultorio-recentes';
+      function lerRecentes() { try { return JSON.parse(localStorage.getItem(RECENTES_KEY) || '[]'); } catch (e) { return []; } }
+      function guardarRecente(q) {
+        q = (q || '').trim(); if (!q) return;
+        var r = lerRecentes().filter(function (x) { return x !== q; });
+        r.unshift(q);
+        try { localStorage.setItem(RECENTES_KEY, JSON.stringify(r.slice(0, 6))); } catch (e) { }
       }
-      case 'pac-remover': {
-        var alvo=pac(id);
-        closeMenus();
-        var qtd=atendimentosDe(id).length;
-        confirmar('Remover '+alvo.nome+'? '+(qtd?'Os '+qtd+' atendimento(s) dela também serão excluídos. ':'')+'Esta ação não pode ser desfeita.','Remover paciente',function(){
-          pacientes=pacientes.filter(function(p){return p.id!==id;});
-          agenda=agenda.filter(function(a){return a.p!==id;});
-          if(S.pacId===id)S.pacId=null;
-          salvar();
-          go('pacientes');
-        });
-        break;
-      }
-      case 'perfil-salvar': {
-        var pn=$('p-f-nome').value.trim(),pt=digits($('p-f-tel').value),pi=instaHandle($('p-f-insta').value),pm=$('p-msg');
-        if(!pn){pm.className='msg erro';pm.textContent='Digite seu nome.';break;}
-        if(pt&&(pt.length<10||pt.length>11)){pm.className='msg erro';pm.textContent='Telefone com DDD (10 ou 11 números).';break;}
-        perfil.nome=pn;perfil.telefone=pt;perfil.instagram=pi;perfil.registro=$('p-f-reg').value.trim();perfil.endereco=$('p-f-endc').value.trim();perfil.outros=$('p-f-outros').value.trim();
-        pm.className='msg';pm.textContent='Dados salvos.';
-        renderPerfil();renderHome();
-        break;
-      }
-      case 'atend-agora': atendAgora(); break;
-      case 'prox-ir': proxIdx=+el.dataset.i; renderProx(); break;
-      case 'ficha-pendente': {
-        var pend=pendentes();
-        if(pend.length)abrirFichaEditor(pend[0]);
-        break;
-      }
-      case 'atend-agora-ok': {
-        var sel2=$('aa-pac').value,pidA;
-        if(sel2==='novo'){
-          var nn=$('aa-nome').value.trim(),ne=$('aa-end').value.trim(),nt=digits($('aa-tel').value),pm2=$('modal-msg');
-          if(!nn){pm2.textContent='Digite o nome.';break;}
-          if(nt&&(nt.length<10||nt.length>11)){pm2.textContent='Telefone com DDD (10 ou 11 números), ou deixe em branco.';break;}
-          if(!lerTipos()){pm2.textContent='Escolha pelo menos um tipo de atendimento.';break;}
-          pidA=nextId++;
-          pacientes.push({id:pidA,nome:nn,end:ne,tel:nt});
-        } else pidA=+sel2;
-        var agora=new Date();
-        var novo={id:nextId++,d:key(HOJE),t:pad(agora.getHours())+':'+pad(agora.getMinutes()),p:pidA,tipo:lerTipos(),obs:'',realizado:true,ficha:null};
-        agenda.push(novo);
-        abrirFichaEditor(novo);
-        break;
-      }
-      case 'ficha-atendido': {
-        var fx=atendPorId(id);
-        if(fx)abrirFichaEditor(fx);
-        break;
-      }
-      case 'ficha-editar': {
-        var fe=atendPorId(id);
-        if(fe)abrirFichaEditor(fe);
-        break;
-      }
-      case 'ficha-salvar': {
-        var fs=atendPorId(id);
-        if(!fs)break;
-        var dias=$('fe-prox').value;
-        fs.ficha={queixa:$('fe-queixa').value.trim(),tec:$('fe-tec').value.trim(),pontos:$('fe-pontos').value.trim(),evo:$('fe-evo').value.trim(),orient:$('fe-orient').value.trim(),prox:dias==='0'?'Sem reavaliação marcada':'Reavaliar em '+dias+' dias',proxDias:dias};
-        fs.obs=$('fe-obs').value.trim();
-        fs.realizado=true;
-        fecharModal();
-        renderTudo();
-        toast('Ficha salva.');
-        break;
-      }
-      case 'lupa-abrir': if($('busca-painel').hidden)abrirBusca(); else fecharBusca(); break;
-      case 'recente-usar': $('busca-pac').value=el.dataset.q; renderBusca(el.dataset.q); break;
-      case 'recentes-limpar':
-        try{localStorage.removeItem(RECENTES_KEY);}catch(e){}
+      function abrirBusca() {
+        $('busca-painel').hidden = false;
+        $('lupa').setAttribute('aria-expanded', 'true');
+        $('busca-pac').value = '';
         renderBusca('');
-        break;
-      case 'busca-abrir':
-        guardarRecente($('busca-pac').value);
-        fecharBusca();
-        S.pacId=id; closeMenus(); go('paciente'); renderFicha();
-        break;
-      case 'foto-trocar': $('foto-input').click(); break;
-      case 'foto-remover':
-        perfil.foto='';
-        renderAvatares();
-        salvar();
-        toast('Foto removida. Agora aparecem as iniciais.');
-        break;
-      case 'exportar': {
-        var dados=JSON.stringify(estadoAtual(),null,2);
-        var blob=new Blob([dados],{type:'application/json'});
-        var lk=document.createElement('a');
-        lk.href=URL.createObjectURL(blob);
-        lk.download='consultorio-backup-'+key(new Date())+'.json';
-        document.body.appendChild(lk);lk.click();lk.remove();
-        toast('Cópia dos dados baixada.');
-        break;
+        setTimeout(function () { $('busca-pac').focus(); }, 50);
       }
-      case 'sair':
-        confirmar('Sair deste aparelho? Seus dados continuam salvos na sua conta.','Sair',function(){
-          if(sb)sb.auth.signOut();else mostrarLogin();
+      function fecharBusca() {
+        $('busca-painel').hidden = true;
+        $('lupa').setAttribute('aria-expanded', 'false');
+      }
+      function renderBusca(q) {
+        var res = $('busca-res');
+        q = (q || '').trim();
+        if (!q) {
+          var r = lerRecentes(), h = '';
+          if (r.length) {
+            h += '<div class="rot-busca">Pesquisas recentes</div>';
+            r.forEach(function (x) { h += '<button class="item-busca" data-act="recente-usar" data-q="' + esc(x) + '">' + esc(x) + '</button>'; });
+            h += '<div class="acoes" style="margin-top:8px"><button class="link" data-act="recentes-limpar">Limpar histórico</button></div>';
+          } else {
+            h = '<p class="vazio">Digite o nome, o endereço ou o telefone da paciente. As pesquisas ficam salvas aqui.</p>';
+          }
+          res.innerHTML = h;
+          return;
+        }
+        var ql = q.toLowerCase(), qd = digits(q);
+        var lista = pacientes.filter(function (p) {
+          return (p.nome + ' ' + p.end).toLowerCase().indexOf(ql) >= 0 || (qd && String(p.tel).indexOf(qd) >= 0);
         });
-        break;
-      case 'modal-fechar': fecharModal(); break;
-      case 'modal-fundo': if(ev&&ev.target===el)fecharModal(); break;
-    }
-  }
-
-  function closeMenus(){
-    document.querySelectorAll('.menu-op').forEach(function(m){m.hidden=true;});
-  }
-
-  document.addEventListener('click',function(e){
-    var t=e.target.closest('[data-act]');
-    if(!t){ if(!e.target.closest('.more'))closeMenus(); return; }
-    if(t.dataset.act!=='pac-menu' && !t.closest('.more'))closeMenus();
-    if(t.tagName==='A'&&t.target==='_blank')return;
-    if(t.tagName==='A')return;
-    e.preventDefault();
-    if(t.closest('aside'))t.blur();
-    act(t.dataset.act,t,e);
-    if(MUTACOES.indexOf(t.dataset.act)>=0)salvar();
-  });
-
-  document.addEventListener('keydown',function(e){
-    if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('dia-sec')){
-      e.preventDefault();e.target.click();
-    }
-  });
-
-
-  /* ====== login ====== */
-  var modo='entrar';
-  var ABAS=['entrar','criar'];
-
-  function setMsg(t,erro){var m=$('a-msg');m.className='msg'+(erro?' erro':'');m.textContent=t||'';}
-
-  function setModo(m){
-    modo=m;
-    var cartao=document.querySelector('.auth-card');
-    if(cartao){cartao.classList.remove('troca');void cartao.offsetWidth;cartao.classList.add('troca');}
-    var entrar=m==='entrar',criar=m==='criar',esqueci=m==='esqueci',nova=m==='nova';
-    document.querySelectorAll('#auth-abas button').forEach(function(b){
-      b.setAttribute('aria-pressed',String(b.dataset.aba===m));
-    });
-    $('auth-abas').hidden=(esqueci||nova);
-    $('campo-nome').hidden=!criar;
-    $('campo-termo').hidden=!criar;
-    $('campo-nasc').hidden=!criar;
-    $('campo-tel').hidden=!criar;
-    $('campo-area').hidden=!criar;
-    $('campo-conf').hidden=!(criar||nova);
-    $('campo-senha').hidden=esqueci;
-    $('campo-senha').classList.toggle('login-senha',entrar);
-    $('a-ver').innerHTML=entrar?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>':'Mostrar senha';
-    $('a-ver').setAttribute('aria-label','Mostrar senha');
-    $('a-ver').title='Mostrar senha';
-    $('a-esqueci').hidden=(criar||esqueci||nova);
-    $('a-email').parentNode.hidden=(nova);
-    $('a-senha').setAttribute('autocomplete',criar||nova?'new-password':'current-password');
-    $('auth-titulo').textContent=entrar?'Entrar':criar?'Criar conta':esqueci?'Recuperar senha':'Escolha sua nova senha';
-    $('auth-sub').textContent=entrar?'Use seu e-mail e sua senha para acessar seus pacientes.':
-      criar?'Cadastre seu e-mail e uma senha. Você vai receber um e-mail para confirmar.':
-      esqueci?'Digite seu e-mail. Enviaremos um link para você criar uma nova senha.':
-      'Digite a nova senha duas vezes.';
-    $('a-enviar').textContent=entrar?'Entrar':criar?'Criar conta':esqueci?'Enviar link':'Salvar nova senha';
-    setMsg('');
-  }
-
-  function traduzirErro(e){
-    var m=(e&&e.message)||'';
-    if(/Invalid login/i.test(m))return 'E-mail ou senha incorretos.';
-    if(/Email not confirmed/i.test(m))return 'Confirme seu e-mail antes de entrar. Verifique a caixa de entrada e o spam.';
-    if(/already registered|already been registered/i.test(m))return 'Este e-mail já tem uma conta. Use "Entrar".';
-    if(/rate limit|too many|security purposes/i.test(m))return 'Muitas tentativas. Aguarde alguns minutos e tente de novo.';
-    if(/Password should be/i.test(m))return 'A senha precisa ter pelo menos 8 caracteres.';
-    if(/network|fetch/i.test(m))return 'Sem conexão. Verifique a internet e tente de novo.';
-    return 'Não foi possível concluir. Tente de novo em instantes.';
-  }
-
-  function validaEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
-
-  $('auth-abas').addEventListener('click',function(e){
-    var b=e.target.closest('[data-aba]');if(b)setModo(b.dataset.aba);
-  });
-  $('a-esqueci').addEventListener('click',function(){setModo('esqueci');});
-  $('a-ver').addEventListener('click',function(){
-    var campos=[$('a-senha'),$('a-conf')];
-    var mostrar=$('a-senha').type==='password';
-    campos.forEach(function(c){c.type=mostrar?'text':'password';});
-    var login=modo==='entrar';
-    this.setAttribute('aria-label',mostrar?'Ocultar senha':'Mostrar senha');
-    this.title=mostrar?'Ocultar senha':'Mostrar senha';
-    this.innerHTML=login?(mostrar?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'):(mostrar?'Ocultar senha':'Mostrar senha');
-  });
-
-  $('auth-form').addEventListener('submit',function(e){
-    e.preventDefault();
-    if(!sb){setMsg('Conexão não configurada. Peça ajuda para concluir a instalação.',true);return;}
-    var email=$('a-email').value.trim(),senha=$('a-senha').value,conf=$('a-conf').value;
-    var btn=$('a-enviar');btn.disabled=true;
-
-    function fim(){btn.disabled=false;}
-
-    if(modo==='entrar'){
-      if(!validaEmail(email)){setMsg('Digite um e-mail válido.',true);fim();return;}
-      if(!senha){setMsg('Digite sua senha.',true);fim();return;}
-      sb.auth.signInWithPassword({email:email,password:senha}).then(function(r){
-        fim();
-        if(r.error)setMsg(traduzirErro(r.error),true);
-      });
-    }
-    else if(modo==='criar'){
-      var nome=$('a-nome').value.trim();
-      if(!nome){setMsg('Digite seu nome completo.',true);fim();return;}
-      if(!$('a-nasc').value){setMsg('Informe sua data de nascimento.',true);fim();return;}
-      if((Date.now()-new Date($('a-nasc').value).getTime())/(365.25*86400000)<18){setMsg('Este cadastro é para pessoas com 18 anos ou mais.',true);fim();return;}
-      if(digits($('a-tel').value).length<10){setMsg('Informe um telefone com DDD.',true);fim();return;}
-      if(!$('a-area').value.trim()){setMsg('Informe sua profissão ou área de atuação.',true);fim();return;}
-      if(!validaEmail(email)){setMsg('Digite um e-mail válido.',true);fim();return;}
-      if(senha.length<8){setMsg('A senha precisa ter pelo menos 8 caracteres.',true);fim();return;}
-      if(senha!==conf){setMsg('As senhas não são iguais.',true);fim();return;}
-      if(!$('a-termo').checked){setMsg('Confirme a política de privacidade para continuar.',true);fim();return;}
-      sb.auth.signUp({email:email,password:senha,options:{data:{nome:nome,nascimento:$('a-nasc').value,telefone:digits($('a-tel').value),area:$('a-area').value.trim()},emailRedirectTo:location.href.split('#')[0]}}).then(function(r){
-        fim();
-        if(r.error){setMsg(traduzirErro(r.error),true);return;}
-        setMsg('Conta criada. Enviamos um e-mail para confirmar. Depois da confirmação, use "Entrar".');
-        setModo('entrar');
-      });
-    }
-    else if(modo==='esqueci'){
-      if(!validaEmail(email)){setMsg('Digite um e-mail válido.',true);fim();return;}
-      sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]}).then(function(r){
-        fim();
-        if(r.error){setMsg(traduzirErro(r.error),true);return;}
-        setMsg('Se este e-mail estiver cadastrado, você receberá o link em instantes. Verifique o spam.');
-      });
-    }
-    else if(modo==='nova'){
-      if(senha.length<8){setMsg('A senha precisa ter pelo menos 8 caracteres.',true);fim();return;}
-      if(senha!==conf){setMsg('As senhas não são iguais.',true);fim();return;}
-      sb.auth.updateUser({password:senha}).then(function(r){
-        fim();
-        if(r.error){setMsg(traduzirErro(r.error),true);return;}
-        setMsg('Senha alterada com sucesso.');
-        setModo('entrar');
-      });
-    }
-  });
-
-  function mostrarLogin(){
-    $('app').hidden=true;
-    $('auth').hidden=false;
-    setModo('entrar');
-  }
-
-  function entrarNoApp(user){
-    uid=user.id;
-    emailAtual=user.email||'';
-    $('auth').hidden=true;
-    $('app').hidden=false;
-    metaUsuario=user.user_metadata||{};
-    carregarDados().then(function(){
-      renderTudo();
-      go('inicio');
-      ouvirOutrosAparelhos();
-      reiniciarOcioso();
-    });
-  }
-
-  /* ====== saída automática por inatividade ====== */
-  var ociosoTimer=null;
-  function reiniciarOcioso(){
-    clearTimeout(ociosoTimer);
-    if(!uid)return;
-    ociosoTimer=setTimeout(function(){
-      toast('Sessão encerrada por inatividade. Entre de novo para continuar.');
-      if(sb)sb.auth.signOut();
-    },30*60*1000);
-  }
-  ['click','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,reiniciarOcioso,{passive:true});});
-
-  /* ====== ilha: encolhe suavemente ao rolar para baixo, volta ao rolar para cima ====== */
-  (function(){
-    var ilha=document.querySelector('.ilha');
-    var atual=0,alvo=0,ultimo=0,rodando=false;
-    function aplicar(){ ilha.style.setProperty('--p',atual.toFixed(3)); }
-    function passo(){
-      var dif=alvo-atual;
-      if(Math.abs(dif)<0.01){atual=alvo;aplicar();rodando=false;return;}
-      atual+=dif*0.18;
-      aplicar();
-      requestAnimationFrame(passo);
-    }
-    window.addEventListener('scroll',function(){
-      var y=Math.max(0,window.scrollY);
-      if(y<40)alvo=0;
-      else if(y>ultimo+3)alvo=1;
-      else if(y<ultimo-3)alvo=0;
-      ultimo=y;
-      if(!rodando&&Math.abs(alvo-atual)>0.001){rodando=true;requestAnimationFrame(passo);}
-    },{passive:true});
-  })();
-
-  /* ====== inicialização ====== */
-  function entrarDemo(){
-    uid=null;emailAtual='';
-    aplicarEstado(exemplos());
-    $('auth').hidden=true;$('app').hidden=false;
-    renderTudo();go('inicio');
-  }
-  var atalhoTeste=$('atalho-teste');
-  if(atalhoTeste){
-    atalhoTeste.addEventListener('click',entrarDemo);
-    atalhoTeste.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();entrarDemo();}
-    });
-  }
-
-  if(!CONFIG_OK){
-    $('auth').hidden=false;
-    $('demo-area').hidden=true;
-    setMsg('Banco de dados ainda não configurado. Peça ajuda para concluir a instalação.',true);
-  } else if(!window.supabase){
-    $('auth').hidden=false;
-    setMsg('Não foi possível carregar o sistema de login. Verifique a internet.',true);
-  } else {
-    sb=window.supabase.createClient(CONFIG.url,CONFIG.anon,{auth:{persistSession:true,autoRefreshToken:true}});
-    sb.auth.onAuthStateChange(function(evento,sessao){
-      if(evento==='PASSWORD_RECOVERY'){
-        $('auth').hidden=false;$('app').hidden=true;
-        setModo('nova');
-        return;
+        res.innerHTML = lista.length ? lista.map(function (p) {
+          return '<button class="item-busca" data-act="busca-abrir" data-id="' + p.id + '"><span class="nome">' + esc(p.nome) + '</span><span class="detalhe">' + esc(p.end) + (p.tel ? ' · ' + esc(fmtTel(p.tel)) : '') + '</span></button>';
+        }).join('') : '<p class="vazio">Nenhum paciente encontrado.</p>';
       }
-      if(sessao&&sessao.user){
-        if(!uid)entrarNoApp(sessao.user);
-      } else if(evento==='SIGNED_OUT'){
-        uid=null;
-        if(canal){sb.removeChannel(canal);canal=null;}
-        mostrarLogin();
+      $('busca-pac').addEventListener('input', function () { renderBusca(this.value); });
+      document.addEventListener('click', function (e) {
+        if (!$('busca-painel').hidden && !e.target.closest('.topo-app')) fecharBusca();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !$('busca-painel').hidden) fecharBusca();
+      });
+
+      /* ====== foto de perfil ====== */
+      function renderAvatares() {
+        var ini = (perfil.nome || '').split(' ').filter(Boolean).slice(0, 2).map(function (x) { return x.charAt(0); }).join('').toUpperCase() || '•';
+        ['av-aside', 'av-topo', 'p-avatar'].forEach(function (id) {
+          var e = $(id); if (!e) return;
+          e.textContent = '';
+          if (perfil.foto) { var img = document.createElement('img'); img.src = perfil.foto; img.alt = 'Foto de perfil'; e.appendChild(img); }
+          else e.textContent = ini;
+        });
+        if ($('foto-remover')) $('foto-remover').hidden = !perfil.foto;
       }
-    });
-    sb.auth.getSession().then(function(r){
-      if(!(r.data&&r.data.session))mostrarLogin();
-    });
-  }
-})();
-</script>
-<script>
-if('serviceWorker' in navigator){
-  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
-}
-</script>
+
+      $('foto-input').addEventListener('change', function () {
+        var f = this.files && this.files[0];
+        this.value = '';
+        if (!f) return;
+        if (!/^image\//.test(f.type)) { toast('Escolha um arquivo de imagem.'); return; }
+        if (f.size > 12 * 1024 * 1024) { toast('Essa imagem é muito grande. Escolha outra.'); return; }
+        var url = URL.createObjectURL(f);
+        var img = new Image();
+        img.onload = function () {
+          var L = 256, c = document.createElement('canvas'); c.width = L; c.height = L;
+          var m = Math.min(img.width, img.height), sx = (img.width - m) / 2, sy = (img.height - m) / 2;
+          c.getContext('2d').drawImage(img, sx, sy, m, m, 0, 0, L, L);
+          perfil.foto = c.toDataURL('image/jpeg', 0.85);
+          URL.revokeObjectURL(url);
+          renderAvatares();
+          salvar();
+          toast('Foto atualizada.');
+        };
+        img.onerror = function () { toast('Não foi possível abrir esta imagem.'); };
+        img.src = url;
+      });
+
+      /* ====== modo escuro (por aparelho) ====== */
+      function aplicarTema(escuro) {
+        document.body.classList.toggle('escuro', escuro);
+        document.documentElement.classList.toggle('escuro', escuro);
+
+        document.documentElement.style.colorScheme =
+          escuro ? 'dark' : 'light';
+
+        $('tema-switch').checked = escuro;
+
+        var metaTema = document.querySelector(
+          'meta[name="theme-color"]'
+        );
+
+        if (metaTema) {
+          metaTema.setAttribute(
+            'content',
+            escuro ? '#262624' : '#FFFFFF'
+          );
+        }
+
+        try {
+          localStorage.setItem(
+            'consultorio-tema',
+            escuro ? 'escuro' : 'claro'
+          );
+        } catch (e) { }
+      }
+
+      /* ====== navegação ====== */
+      function go(v, semPilha) {
+        if (!semPilha && S.view !== v) pilha.push(S.view);
+        S.view = v;
+        document.querySelectorAll('.view').forEach(function (s) { s.classList.toggle('on', s.id === 'v-' + v); });
+        document.querySelectorAll('[data-nav]').forEach(function (b) { b.classList.toggle('on', b.dataset.nav === v); });
+        if (v === 'inicio') renderHome();
+        if (v === 'agenda') renderAgenda();
+        if (v === 'pacientes') renderPacientes();
+        if (v === 'perfil') renderPerfil();
+        window.scrollTo(0, 0);
+      }
+
+      /* ====== calendário ====== */
+      function calHtml(mes, selKey, acao) {
+        var first = new Date(mes.getFullYear(), mes.getMonth(), 1);
+        var start = addDays(first, -((first.getDay() + 6) % 7));
+        var h = '';
+        DIAS.forEach(function (d) { h += '<div class="wd">' + d + '</div>'; });
+        for (var i = 0; i < 42; i++) {
+          var d = addDays(start, i), k = key(d);
+          var tem = agenda.some(function (a) { return a.d === k; });
+          var cls = 'dia' + (d.getMonth() !== mes.getMonth() ? ' out' : '') + (k === key(HOJE) ? ' hoje' : '') + (k === selKey ? ' sel' : '');
+          h += '<button class="' + cls + '" data-act="' + acao + '" data-k="' + k + '" aria-label="' + d.getDate() + (tem ? ', tem atendimento' : '') + '">' + d.getDate() + (tem ? '<i class="dot"></i>' : '') + '</button>';
+        }
+        return h;
+      }
+
+      function renderHome() {
+        var agora = new Date(), hr = agora.getHours();
+        var primeiro = (perfil.nome || '').trim().split(/\s+/)[0] || '';
+        $('home-saud').textContent = (hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite') + (primeiro ? ', ' + primeiro : '');
+        var dt = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+        $('home-data').textContent = dt.charAt(0).toUpperCase() + dt.slice(1);
+        $('cal-titulo').textContent = MESES[S.calMes.getMonth()] + ' de ' + S.calMes.getFullYear();
+        $('cal-home').innerHTML = calHtml(S.calMes, key(HOJE), 'cal-dia');
+        renderProx();
+        renderLembrete();
+        $('pac-home').innerHTML = sortPacientes().slice(0, 3).map(function (p) {
+          return '<div class="linha" data-act="pac-abrir" data-id="' + p.id + '"><div class="info"><span class="nome">' + esc(p.nome) + '</span><div class="detalhe">' + esc(p.end) + '</div></div><span class="dt">' + esc(fmtTel(p.tel)) + '</span></div>';
+        }).join('') || '<p class="vazio">Nenhum paciente cadastrado.</p>';
+      }
+
+      /* ====== próximos atendimentos (passam sozinhos) ====== */
+      var proxIdx = 0, proxLista = [];
+      function renderProx() {
+        proxLista = ordenada(agenda.filter(function (a) { return !realizado(a); })).slice(0, 8);
+        if (proxIdx >= proxLista.length) proxIdx = 0;
+        var box = $('prox');
+        if (!proxLista.length) { box.innerHTML = '<p class="vazio">Nenhum atendimento marcado.</p>'; return; }
+        var a = proxLista[proxIdx], p = pac(a.p);
+        var h = '<div class="prox-item" data-act="ag-ver" data-id="' + a.id + '" role="button" tabindex="0"><div class="info"><span class="nome">' + esc(p ? p.nome : '') + '</span><div class="detalhe">' + a.t + ' · ' + esc(a.tipo) + '</div></div><span class="dt">' + fmtDia(a.d) + '</span></div>';
+        if (proxLista.length > 1) {
+          h += '<div class="prox-pontos">' + proxLista.map(function (x, i) {
+            return '<button class="ponto' + (i === proxIdx ? ' on' : '') + '" data-act="prox-ir" data-i="' + i + '" aria-label="Atendimento ' + (i + 1) + '"></button>';
+          }).join('') + '</div>';
+        }
+        box.innerHTML = h;
+      }
+      function renderLembrete() {
+        var n = pendentes().length, box = $('lembrete');
+        if (!n) { box.hidden = true; box.innerHTML = ''; return; }
+        box.hidden = false;
+        box.innerHTML = '<div class="topo-linha" style="margin:0"><div><strong>' + n + ' atendimento' + (n > 1 ? 's' : '') + ' sem ficha</strong><div class="detalhe" style="margin-top:2px">Preencher é opcional, mas ajuda a lembrar a evolução.</div></div><button class="btn sec pequeno" data-act="ficha-pendente">Preencher</button></div>';
+      }
+      setInterval(function () {
+        if (proxLista.length > 1) { proxIdx = (proxIdx + 1) % proxLista.length; renderProx(); }
+      }, 5000);
+      setInterval(function () {
+        renderProx();
+        renderLembrete();
+      }, 60000);
+
+      /* ====== agenda ====== */
+      function renderAgenda() {
+        var semana = S.agMode === 'semana';
+        document.querySelectorAll('[data-act="ag-sem"]').forEach(function (b) { b.setAttribute('aria-pressed', String(semana)); });
+        document.querySelectorAll('[data-act="ag-mes"]').forEach(function (b) { b.setAttribute('aria-pressed', String(!semana)); });
+        var corpo = $('ag-corpo');
+        if (!semana) {
+          $('ag-titulo').textContent = MESES[S.agMes.getMonth()] + ' de ' + S.agMes.getFullYear();
+          corpo.innerHTML = '<div class="cal">' + calHtml(S.agMes, S.agSel, 'ag-dia') + '</div>';
+        } else {
+          var seg = mondayOf(S.agSemana), dom = addDays(seg, 6);
+          $('ag-titulo').textContent = fmtDia(key(seg)) + ' a ' + fmtDia(key(dom)) + '/' + dom.getFullYear();
+          var h = '';
+          for (var i = 0; i < 7; i++) {
+            var d = addDays(seg, i), k = key(d), lista = diaAtend(k);
+            h += '<div class="dia-sec' + (k === S.agSel ? ' ativo' : '') + '" data-act="ag-dia" data-k="' + k + '" role="button" tabindex="0" aria-label="' + DIAS[i] + ', ' + fmtDia(k) + '">' +
+              '<div class="hdr">' + DIAS[i] + ', ' + fmtDia(k) + (lista.length ? ' · ' + lista.length + ' atendimento' + (lista.length > 1 ? 's' : '') : '') + '</div>';
+            if (!lista.length) h += '<div class="vazio">Sem atendimentos</div>';
+            lista.forEach(function (a) {
+              var p = pac(a.p);
+              h += '<div class="item-clicavel" data-act="ag-ver" data-id="' + a.id + '"><div class="linha" style="padding:6px 8px;border:0"><span>' + a.t + ' · ' + esc(p ? p.nome : '') + '</span><span class="dt">' + esc(a.tipo) + '</span></div></div>';
+            });
+            h += '</div>';
+          }
+          corpo.innerHTML = h;
+        }
+        renderPainelDia();
+      }
+
+      function renderPainelDia() {
+        var d = parseKey(S.agSel);
+        var lista = diaAtend(S.agSel);
+        var h = '<h2>' + DIAS[(d.getDay() + 6) % 7] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()] + '</h2>';
+        if (!lista.length) h += '<p class="vazio">Nenhum atendimento neste dia.</p>';
+        lista.forEach(function (a) {
+          var p = pac(a.p), real = realizado(a);
+          h += '<div class="item-clicavel" data-act="' + (real ? 'ficha-atend' : 'ag-ver') + '" data-id="' + a.id + '"><div class="linha"><div class="info"><span class="nome">' + a.t + ' · ' + esc(p ? p.nome : '') + '</span><div class="detalhe">' + esc(a.tipo) + '</div></div>' + tagHtml(a) + '</div></div>';
+        });
+        h += '<h2 style="margin-top:18px">Novo atendimento</h2>';
+        if (!pacientes.length) {
+          h += '<p class="vazio">Cadastre um paciente antes de agendar.</p>';
+        } else {
+          h += camposAtend(null, S.agSel, 'tipos-painel');
+          h += '<div class="acoes"><button class="btn ouro" data-act="atend-salvar" data-id="">Agendar</button></div>';
+          h += '<div class="msg" id="ag-msg" aria-live="polite"></div>';
+        }
+        $('ag-painel').innerHTML = h;
+      }
+
+      var TIPOS = ['Fisioterapia', 'Acupuntura', 'Laserterapia'];
+      function tiposHtml(sel, id) {
+        sel = (sel || '').toLowerCase();
+        return '<div class="campo" style="margin-bottom:6px">Tipo de atendimento (pode marcar mais de um)</div><div class="tipos" id="' + id + '">' +
+          TIPOS.map(function (t) {
+            var on = sel.indexOf(t.slice(0, 4).toLowerCase()) >= 0;
+            return '<label class="tipo-chip"><input type="checkbox" value="' + t + '"' + (on ? ' checked' : '') + '><span>' + t + '</span></label>';
+          }).join('') + '</div>';
+      }
+      function lerTipos() {
+        var g = $('modal-area').querySelector('.modal .tipos') || $('ag-painel').querySelector('.tipos');
+        if (!g) return '';
+        return [].map.call(g.querySelectorAll('input:checked'), function (i) { return i.value; }).join(', ');
+      }
+      function camposAtend(a, dia, idTipos) {
+        var pid = a ? a.p : S.pacId;
+        return '<label class="campo">Paciente<select id="at-pac">' + pacientes.map(function (p) { return '<option value="' + p.id + '"' + (pid === p.id ? ' selected' : '') + '>' + esc(p.nome) + '</option>'; }).join('') + '</select></label>' +
+          '<label class="campo">Data<input type="date" id="at-data" value="' + (a ? a.d : dia) + '"></label>' +
+          '<label class="campo">Horário<input type="time" id="at-hora" value="' + (a ? a.t : '09:00') + '"></label>' +
+          tiposHtml(a ? a.tipo : 'Fisioterapia', idTipos) +
+          '<label class="campo">Observações<input type="text" maxlength="300" id="at-obs" value="' + esc(a ? a.obs : '') + '" placeholder="Opcional"></label>';
+      }
+
+      /* ====== pacientes ====== */
+      function renderPacientes() {
+        var q = (S.busca || '').toLowerCase().trim();
+        var lista = sortPacientes().filter(function (p) {
+          return !q || (p.nome + ' ' + p.end + ' ' + p.tel).toLowerCase().indexOf(q) >= 0;
+        });
+        if (!lista.length) { $('lista-pac').innerHTML = '<p class="vazio">' + (pacientes.length ? 'Nenhum paciente encontrado.' : 'Nenhum paciente cadastrado. Use o botão + para adicionar.') + '</p>'; return; }
+        $('lista-pac').innerHTML = lista.map(function (p) {
+          return '<div class="linha" data-act="pac-abrir" data-id="' + p.id + '">' +
+            '<div class="info"><span class="nome">' + esc(p.nome) + '</span>' +
+            '<div class="detalhe">' + esc([p.end, fmtTel(p.tel)].filter(Boolean).join(' · ') || 'Sem endereço nem telefone') + '</div></div>' +
+            '<div class="more"><button data-act="pac-menu" data-id="' + p.id + '" aria-label="Mais opções de ' + esc(p.nome) + '" aria-haspopup="true">⋮</button>' +
+            '<div class="menu-op" hidden id="menu-' + p.id + '">' +
+            '<button data-act="pac-abrir" data-id="' + p.id + '">Ver ficha</button>' +
+            '<button data-act="pac-editar" data-id="' + p.id + '">Editar</button>' +
+            '<button class="perigo" data-act="pac-remover" data-id="' + p.id + '">Remover paciente</button>' +
+            '</div></div></div>';
+        }).join('');
+      }
+
+      function renderFicha() {
+        var p = pac(S.pacId);
+        if (!p) { go('pacientes'); return; }
+        var at = atendimentosDe(p.id).slice().reverse();
+        var h = '<div class="topo-linha"><div><h1>' + esc(p.nome) + '</h1><p class="sub" style="margin:0">Ficha do paciente</p></div><button class="btn sec pequeno" data-act="go" data-v="pacientes">Voltar</button></div>';
+        h += '<div class="card">';
+        h += '<div class="ficha-linha"><b>Nome</b><span>' + esc(p.nome) + '</span></div>';
+        h += '<div class="ficha-linha"><b>Endereço</b><span>' + esc(p.end || 'Não informado') + '</span></div>';
+        h += '<div class="ficha-linha"><b>Telefone</b><span>' + esc(p.tel ? fmtTel(p.tel) : 'Não informado') + '</span></div>';
+        h += '<div class="acoes-pac">' +
+          (p.tel ? '<a class="btn ouro" href="' + waLink(p.tel) + '" target="_blank" rel="noopener">Abrir no WhatsApp</a>' : '') +
+          (p.tel ? '<a class="btn sec" href="tel:+' + (digits(p.tel).length <= 11 ? '55' + digits(p.tel) : digits(p.tel)) + '">Ligar</a>' : '') +
+          '<button class="btn sec" data-act="pac-editar" data-id="' + p.id + '">Editar</button>' +
+          '<button class="btn perigo-sec" data-act="pac-remover" data-id="' + p.id + '">Remover paciente</button>' +
+          '</div></div>';
+        h += '<div class="card"><div class="topo-linha"><h2 style="margin:0">Atendimentos</h2><button class="btn pequeno" data-act="agendar-para" data-id="' + p.id + '">Agendar</button></div>';
+        if (!at.length) h += '<p class="vazio">Nenhum atendimento registrado.</p>';
+        at.forEach(function (a) {
+          var real = realizado(a);
+          h += '<div class="item-clicavel" data-act="' + (real ? 'ficha-atend' : 'ag-ver') + '" data-id="' + a.id + '"><div class="linha">' +
+            '<div class="info"><span class="nome">' + esc(a.tipo) + '</span><div class="detalhe">' + a.t + (a.obs ? ' · ' + esc(a.obs) : '') + '</div></div>' +
+            '<span class="dt">' + fmtDia(a.d) + '</span>' +
+            tagHtml(a) +
+            '</div></div>';
+        });
+        h += '</div>';
+        $('ficha').innerHTML = h;
+      }
+
+      /* ====== área da profissional ====== */
+      function renderPerfil() {
+        var nome = perfil.nome || 'Seu nome';
+        var iniciais = nome.split(' ').filter(Boolean).slice(0, 2).map(function (s) { return s[0]; }).join('').toUpperCase();
+        renderAvatares();
+        $('p-nome').textContent = nome;
+        var linhas = [];
+        if (perfil.area) linhas.push(perfil.area);
+        if (perfil.nascimento) { var nasc = new Date(perfil.nascimento + 'T12:00:00'); linhas.push('Nascimento: ' + nasc.toLocaleDateString('pt-BR')); }
+        if (perfil.telefone) linhas.push(fmtTel(perfil.telefone));
+        if (instaHandle(perfil.instagram)) linhas.push('@' + instaHandle(perfil.instagram));
+        $('p-dados').textContent = linhas.length ? linhas.join(' · ') : 'Complete seus dados profissionais';
+        $('p-f-nome').value = perfil.nome;
+        $('p-f-tel').value = fmtTel(perfil.telefone);
+        $('p-f-insta').value = perfil.instagram ? '@' + instaHandle(perfil.instagram) : '';
+        $('p-f-reg').value = perfil.registro || '';
+        $('p-f-endc').value = perfil.endereco || '';
+        $('p-f-outros').value = perfil.outros || '';
+        $('p-email').textContent = emailAtual ? 'Conta: ' + emailAtual : '';
+      }
+
+      /* ====== modal ====== */
+      function abrirModal(titulo, corpoHtml, botoes, onOpen) {
+        $('modal-area').innerHTML = '<div class="modal-fundo" data-act="modal-fundo"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-tit"><h2 id="modal-tit">' + esc(titulo) + '</h2>' + corpoHtml + '<div class="msg erro" id="modal-msg" aria-live="polite"></div><div class="acoes">' + botoes + '</div></div></div>';
+        if (onOpen) onOpen();
+      }
+      function fecharModal() { $('modal-area').innerHTML = ''; }
+
+      function confirmar(texto, rotuloOk, onOk) {
+        abrirModal('Confirmar', '<p>' + esc(texto) + '</p>',
+          '<button class="btn sec" data-act="modal-fechar">Cancelar</button><button class="btn perigo" id="modal-ok">' + esc(rotuloOk) + '</button>',
+          function () { $('modal-ok').addEventListener('click', function () { fecharModal(); onOk(); }); });
+      }
+
+      function formPaciente(p) {
+        var edit = !!p;
+        var corpo = '<label class="campo">Nome<input type="text" maxlength="80" id="pf-nome" value="' + esc(edit ? p.nome : '') + '" placeholder="Nome completo"></label>' +
+          '<label class="campo">Endereço (opcional)<input type="text" maxlength="120" id="pf-end" value="' + esc(edit ? p.end : '') + '" placeholder="Rua, número, bairro, cidade"></label>' +
+          '<label class="campo">Telefone com DDD (opcional)<input type="tel" id="pf-tel" value="' + esc(edit ? fmtTel(p.tel) : '') + '" placeholder="(51) 99999-9999"></label>';
+        abrirModal(edit ? 'Editar paciente' : 'Novo paciente', corpo,
+          '<button class="btn sec" data-act="modal-fechar">Cancelar</button><button class="btn ouro" data-act="pac-salvar" data-id="' + (edit ? p.id : '') + '">Salvar</button>',
+          function () { $('pf-nome').focus(); });
+      }
+
+      function formAtend(a, dia) {
+        var edit = !!a;
+        abrirModal(edit ? 'Editar atendimento' : 'Novo atendimento', camposAtend(a, dia, 'tipos-modal'),
+          (edit ? '<button class="btn perigo-sec" data-act="ag-cancelar" data-id="' + a.id + '">Cancelar atendimento</button>' : '') +
+          '<button class="btn sec" data-act="modal-fechar">Voltar</button><button class="btn ouro" data-act="atend-salvar" data-id="' + (edit ? a.id : '') + '">Salvar</button>');
+      }
+
+      function fichaHtml(a) {
+        var p = pac(a.p), f = a.ficha;
+        if (!f) return '<p class="vazio">Ficha ainda não preenchida.</p>';
+        return '<div class="ficha-linha"><b>Paciente</b><span>' + esc(p ? p.nome : '') + '</span></div>' +
+          '<div class="ficha-linha"><b>Data</b><span>' + fmtDia(a.d) + ' às ' + a.t + '</span></div>' +
+          '<div class="ficha-linha"><b>Tipo</b><span>' + esc(a.tipo) + '</span></div>' +
+          '<div class="ficha-bloco"><b>Queixa</b>' + esc(f.queixa) + '</div>' +
+          '<div class="ficha-bloco"><b>Técnicas realizadas</b>' + esc(f.tec) + '</div>' +
+          (f.pontos ? '<div class="ficha-bloco"><b>Pontos</b>' + esc(f.pontos) + '</div>' : '') +
+          '<div class="ficha-bloco"><b>Evolução</b>' + esc(f.evo) + '</div>' +
+          '<div class="ficha-bloco"><b>Orientações ao paciente</b>' + esc(f.orient) + '</div>' +
+          '<div class="ficha-bloco"><b>Próxima conduta</b>' + esc(f.prox) + '</div>' +
+          (a.obs ? '<div class="ficha-bloco"><b>Observações</b>' + esc(a.obs) + '</div>' : '');
+      }
+
+      function openFicha(a) {
+        var p = pac(a.p);
+        abrirModal('Ficha do atendimento',
+          '<p class="exemplo">Registro feito pela profissional após a sessão.</p>' + fichaHtml(a),
+          '<button class="btn sec" data-act="ficha-editar" data-id="' + a.id + '">Editar ficha</button><button class="btn sec" data-act="pac-abrir" data-id="' + (p ? p.id : '') + '">Abrir paciente</button><button class="btn" data-act="modal-fechar">Fechar</button>');
+      }
+
+      /* ====== pacientes por atendimento mais recente ====== */
+      function ultimoAtendimento(pid) {
+        var d = '';
+        agenda.forEach(function (a) { if (a.p === pid && (realizado(a) || a.d <= key(HOJE)) && a.d > d) d = a.d; });
+        return d;
+      }
+      function sortPacientes() {
+        return pacientes.slice().sort(function (x, y) {
+          var a = ultimoAtendimento(x.id), b = ultimoAtendimento(y.id);
+          if (a !== b) return a < b ? 1 : -1;
+          return x.nome.localeCompare(y.nome, 'pt-BR');
+        });
+      }
+
+      /* ====== atendimento feito na hora (sem agendamento) ====== */
+      function atendAgora() {
+        var opts = pacientes.map(function (p) { return '<option value="' + p.id + '">' + esc(p.nome) + '</option>'; }).join('') +
+          '<option value="novo">+ Nova pessoa</option>';
+        var corpo = '<label class="campo">Quem foi atendida?<select id="aa-pac">' + opts + '</select></label>' +
+          '<div id="aa-novo" hidden>' +
+          '<label class="campo">Nome<input type="text" id="aa-nome" maxlength="80" placeholder="Nome completo"></label>' +
+          '<label class="campo">Endereço (opcional)<input type="text" id="aa-end" maxlength="120" placeholder="Rua, número, bairro, cidade"></label>' +
+          '<label class="campo">Telefone com DDD (opcional)<input type="tel" id="aa-tel" placeholder="(51) 99999-9999"></label>' +
+          '</div>' +
+          tiposHtml('Fisioterapia', 'tipos-agora');
+        abrirModal('Atendimento agora', corpo,
+          '<button class="btn sec" data-act="modal-fechar">Cancelar</button><button class="btn ouro" data-act="atend-agora-ok">Continuar para a ficha</button>',
+          function () {
+            var sel = $('aa-pac');
+            if (!pacientes.length) sel.value = 'novo';
+            $('aa-novo').hidden = sel.value !== 'novo';
+            sel.addEventListener('change', function () { $('aa-novo').hidden = sel.value !== 'novo'; });
+          });
+      }
+
+      function abrirFichaEditor(a) {
+        var f = a.ficha || {};
+        var corpo = '<p class="exemplo">Registre o que foi feito. Pode ser resumido e você edita depois.</p>' +
+          '<label class="campo">Queixa<textarea id="fe-queixa" maxlength="500" style="display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--texto);font:inherit;min-height:60px">' + esc(f.queixa || '') + '</textarea></label>' +
+          '<label class="campo">Técnicas realizadas<input type="text" id="fe-tec" maxlength="200" value="' + esc(f.tec || '') + '"></label>' +
+          '<label class="campo">Pontos (acupuntura)<input type="text" id="fe-pontos" maxlength="200" value="' + esc(f.pontos || '') + '"></label>' +
+          '<label class="campo">Evolução<textarea id="fe-evo" maxlength="800" style="display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--texto);font:inherit;min-height:70px">' + esc(f.evo || '') + '</textarea></label>' +
+          '<label class="campo">Orientações ao paciente<textarea id="fe-orient" maxlength="500" style="display:block;width:100%;margin-top:4px;padding:11px;border:1px solid var(--borda);border-radius:12px;background:var(--branco);color:var(--texto);font:inherit;min-height:60px">' + esc(f.orient || '') + '</textarea></label>' +
+          '<label class="campo">Próxima conduta<select id="fe-prox">' +
+          [['7', 'Reavaliar em 7 dias'], ['14', 'Reavaliar em 14 dias'], ['21', 'Reavaliar em 21 dias'], ['30', 'Reavaliar em 30 dias'], ['0', 'Sem reavaliação marcada']]
+            .map(function (o) { return '<option value="' + o[0] + '"' + ((f.proxDias || '7') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
+          '</select></label>' +
+          '<label class="campo">Observações<input type="text" id="fe-obs" maxlength="300" value="' + esc(a.obs || '') + '" placeholder="Opcional"></label>';
+        abrirModal('Ficha do atendimento', corpo,
+          '<button class="btn sec" data-act="modal-fechar">Cancelar</button><button class="btn ouro" data-act="ficha-salvar" data-id="' + a.id + '">Salvar ficha</button>');
+      }
+
+      /* ====== renderização geral ====== */
+      function renderTudo() {
+        renderHome();
+        renderAgenda();
+        renderPacientes();
+        renderPerfil();
+        if (S.view === 'paciente') renderFicha();
+      }
+
+      /* ====== ações ====== */
+      var MUTACOES = ['atend-salvar', 'pac-salvar', 'perfil-salvar'];
+
+      function act(name, el, ev) {
+        var id = el.dataset.id ? +el.dataset.id : null;
+        switch (name) {
+          case 'go': go(el.dataset.v); break;
+          case 'voltar': go(pilha.pop() || 'inicio', true); break;
+          case 'agendar-para':
+            S.pacId = id; S.agMode = 'semana'; S.agSel = key(HOJE); S.agSemana = HOJE; go('agenda'); break;
+          case 'cal-ant': S.calMes = new Date(S.calMes.getFullYear(), S.calMes.getMonth() - 1, 1); renderHome(); break;
+          case 'cal-prox': S.calMes = new Date(S.calMes.getFullYear(), S.calMes.getMonth() + 1, 1); renderHome(); break;
+          case 'cal-dia': S.agSel = el.dataset.k; S.agSemana = parseKey(S.agSel); S.agMes = parseKey(S.agSel); S.agMode = 'semana'; go('agenda'); break;
+          case 'ag-sem': S.agMode = 'semana'; S.agSemana = parseKey(S.agSel); renderAgenda(); break;
+          case 'ag-mes': S.agMode = 'mes'; S.agMes = new Date(parseKey(S.agSel).getFullYear(), parseKey(S.agSel).getMonth(), 1); renderAgenda(); break;
+          case 'ag-ant':
+            if (S.agMode === 'mes') S.agMes = new Date(S.agMes.getFullYear(), S.agMes.getMonth() - 1, 1);
+            else S.agSemana = addDays(S.agSemana, -7);
+            renderAgenda(); break;
+          case 'ag-prox':
+            if (S.agMode === 'mes') S.agMes = new Date(S.agMes.getFullYear(), S.agMes.getMonth() + 1, 1);
+            else S.agSemana = addDays(S.agSemana, 7);
+            renderAgenda(); break;
+          case 'ag-dia': S.agSel = el.dataset.k; S.agSemana = parseKey(S.agSel); renderAgenda(); break;
+          case 'atend-salvar': {
+            var msgEl = $('modal-msg') || $('ag-msg');
+            var R = $('modal-area').querySelector('.modal') ? $('modal-area') : $('ag-painel');
+            var pid = +R.querySelector('#at-pac').value, data = R.querySelector('#at-data').value, hora = R.querySelector('#at-hora').value, obs = R.querySelector('#at-obs').value.trim();
+            var tipo = lerTipos();
+            if (!data || !hora) { msgEl.className = 'msg erro'; msgEl.textContent = 'Escolha a data e o horário.'; break; }
+            if (!tipo) { msgEl.className = 'msg erro'; msgEl.textContent = 'Escolha pelo menos um tipo de atendimento.'; break; }
+            var editando = id ? atendPorId(id) : null;
+            if (editando) {
+              editando.p = pid; editando.d = data; editando.t = hora; editando.tipo = tipo; editando.obs = obs;
+              fecharModal();
+            } else {
+              agenda.push({ id: nextId++, d: data, t: hora, p: pid, tipo: tipo, obs: obs, ficha: null });
+              var m = $('ag-msg');
+              if (m) { m.className = 'msg'; m.textContent = 'Atendimento agendado.'; }
+            }
+            S.agSel = data; S.agSemana = parseKey(data); S.agMes = parseKey(data);
+            if (S.view === 'agenda') renderAgenda(); else if (S.view === 'paciente') renderFicha(); else renderHome();
+            break;
+          }
+          case 'ag-ver': {
+            var a = atendPorId(id);
+            if (!a) break;
+            if (realizado(a)) { openFicha(a); break; }
+            var p = pac(a.p);
+            abrirModal('Atendimento',
+              '<div class="ficha-linha"><b>Paciente</b><span>' + esc(p ? p.nome : '') + '</span></div>' +
+              '<div class="ficha-linha"><b>Data</b><span>' + fmtDia(a.d) + ' às ' + a.t + '</span></div>' +
+              '<div class="ficha-linha"><b>Tipo</b><span>' + esc(a.tipo) + '</span></div>' +
+              '<div class="ficha-linha"><b>Endereço</b><span>' + esc(p ? p.end : '') + '</span></div>' +
+              '<div class="ficha-linha"><b>Observações</b><span>' + esc(a.obs || 'Nenhuma') + '</span></div>',
+              '<button class="btn perigo-sec" data-act="ag-cancelar" data-id="' + a.id + '">Cancelar agendamento</button><button class="btn sec" data-act="ag-editar" data-id="' + a.id + '">Editar</button><button class="btn sec" data-act="pac-editar" data-id="' + (p ? p.id : '') + '">Editar endereço</button><button class="btn" data-act="modal-fechar">Fechar</button>');
+            break;
+          }
+          case 'ag-editar': {
+            var ea = atendPorId(id);
+            if (ea) formAtend(ea, null);
+            break;
+          }
+          case 'ag-cancelar':
+            confirmar('Cancelar este atendimento?', 'Cancelar atendimento', function () {
+              agenda = agenda.filter(function (x) { return x.id !== id; });
+              salvar();
+              if (S.view === 'agenda') renderAgenda(); else if (S.view === 'paciente') renderFicha(); else renderHome();
+            });
+            break;
+          case 'ficha-atend': {
+            var fa = atendPorId(id);
+            if (fa) openFicha(fa);
+            break;
+          }
+          case 'pac-novo': formPaciente(null); break;
+          case 'pac-abrir': S.pacId = id; closeMenus(); fecharModal(); go('paciente'); renderFicha(); break;
+          case 'pac-editar': closeMenus(); formPaciente(pac(id)); break;
+          case 'pac-menu': {
+            var menu = $('menu-' + id);
+            var abriu = menu.hidden;
+            closeMenus();
+            menu.hidden = !abriu;
+            break;
+          }
+          case 'pac-salvar': {
+            var nome = $('pf-nome').value.trim(), end = $('pf-end').value.trim(), tel = digits($('pf-tel').value), pf = $('modal-msg');
+            if (!nome) { pf.textContent = 'Digite o nome do paciente.'; break; }
+            if (tel && (tel.length < 10 || tel.length > 11)) { pf.textContent = 'Telefone com DDD (10 ou 11 números), ou deixe em branco.'; break; }
+            if (id) { var ex = pac(id); ex.nome = nome; ex.end = end; ex.tel = tel; }
+            else pacientes.push({ id: nextId++, nome: nome, end: end, tel: tel });
+            fecharModal();
+            if (S.view === 'paciente') renderFicha(); else go('pacientes');
+            break;
+          }
+          case 'pac-remover': {
+            var alvo = pac(id);
+            closeMenus();
+            var qtd = atendimentosDe(id).length;
+            confirmar('Remover ' + alvo.nome + '? ' + (qtd ? 'Os ' + qtd + ' atendimento(s) dela também serão excluídos. ' : '') + 'Esta ação não pode ser desfeita.', 'Remover paciente', function () {
+              pacientes = pacientes.filter(function (p) { return p.id !== id; });
+              agenda = agenda.filter(function (a) { return a.p !== id; });
+              if (S.pacId === id) S.pacId = null;
+              salvar();
+              go('pacientes');
+            });
+            break;
+          }
+          case 'perfil-salvar': {
+            var pn = $('p-f-nome').value.trim(), pt = digits($('p-f-tel').value), pi = instaHandle($('p-f-insta').value), pm = $('p-msg');
+            if (!pn) { pm.className = 'msg erro'; pm.textContent = 'Digite seu nome.'; break; }
+            if (pt && (pt.length < 10 || pt.length > 11)) { pm.className = 'msg erro'; pm.textContent = 'Telefone com DDD (10 ou 11 números).'; break; }
+            perfil.nome = pn; perfil.telefone = pt; perfil.instagram = pi; perfil.registro = $('p-f-reg').value.trim(); perfil.endereco = $('p-f-endc').value.trim(); perfil.outros = $('p-f-outros').value.trim();
+            pm.className = 'msg'; pm.textContent = 'Dados salvos.';
+            renderPerfil(); renderHome();
+            break;
+          }
+          case 'atend-agora': atendAgora(); break;
+          case 'prox-ir': proxIdx = +el.dataset.i; renderProx(); break;
+          case 'ficha-pendente': {
+            var pend = pendentes();
+            if (pend.length) abrirFichaEditor(pend[0]);
+            break;
+          }
+          case 'atend-agora-ok': {
+            var sel2 = $('aa-pac').value, pidA;
+            if (sel2 === 'novo') {
+              var nn = $('aa-nome').value.trim(), ne = $('aa-end').value.trim(), nt = digits($('aa-tel').value), pm2 = $('modal-msg');
+              if (!nn) { pm2.textContent = 'Digite o nome.'; break; }
+              if (nt && (nt.length < 10 || nt.length > 11)) { pm2.textContent = 'Telefone com DDD (10 ou 11 números), ou deixe em branco.'; break; }
+              if (!lerTipos()) { pm2.textContent = 'Escolha pelo menos um tipo de atendimento.'; break; }
+              pidA = nextId++;
+              pacientes.push({ id: pidA, nome: nn, end: ne, tel: nt });
+            } else pidA = +sel2;
+            var agora = new Date();
+            var novo = { id: nextId++, d: key(HOJE), t: pad(agora.getHours()) + ':' + pad(agora.getMinutes()), p: pidA, tipo: lerTipos(), obs: '', realizado: true, ficha: null };
+            agenda.push(novo);
+            abrirFichaEditor(novo);
+            break;
+          }
+          case 'ficha-atendido': {
+            var fx = atendPorId(id);
+            if (fx) abrirFichaEditor(fx);
+            break;
+          }
+          case 'ficha-editar': {
+            var fe = atendPorId(id);
+            if (fe) abrirFichaEditor(fe);
+            break;
+          }
+          case 'ficha-salvar': {
+            var fs = atendPorId(id);
+            if (!fs) break;
+            var dias = $('fe-prox').value;
+            fs.ficha = { queixa: $('fe-queixa').value.trim(), tec: $('fe-tec').value.trim(), pontos: $('fe-pontos').value.trim(), evo: $('fe-evo').value.trim(), orient: $('fe-orient').value.trim(), prox: dias === '0' ? 'Sem reavaliação marcada' : 'Reavaliar em ' + dias + ' dias', proxDias: dias };
+            fs.obs = $('fe-obs').value.trim();
+            fs.realizado = true;
+            fecharModal();
+            renderTudo();
+            toast('Ficha salva.');
+            break;
+          }
+          case 'lupa-abrir': if ($('busca-painel').hidden) abrirBusca(); else fecharBusca(); break;
+          case 'recente-usar': $('busca-pac').value = el.dataset.q; renderBusca(el.dataset.q); break;
+          case 'recentes-limpar':
+            try { localStorage.removeItem(RECENTES_KEY); } catch (e) { }
+            renderBusca('');
+            break;
+          case 'busca-abrir':
+            guardarRecente($('busca-pac').value);
+            fecharBusca();
+            S.pacId = id; closeMenus(); go('paciente'); renderFicha();
+            break;
+          case 'foto-trocar': $('foto-input').click(); break;
+          case 'foto-remover':
+            perfil.foto = '';
+            renderAvatares();
+            salvar();
+            toast('Foto removida. Agora aparecem as iniciais.');
+            break;
+          case 'exportar': {
+            var dados = JSON.stringify(estadoAtual(), null, 2);
+            var blob = new Blob([dados], { type: 'application/json' });
+            var lk = document.createElement('a');
+            lk.href = URL.createObjectURL(blob);
+            lk.download = 'consultorio-backup-' + key(new Date()) + '.json';
+            document.body.appendChild(lk); lk.click(); lk.remove();
+            toast('Cópia dos dados baixada.');
+            break;
+          }
+          case 'sair':
+            confirmar('Sair deste aparelho? Seus dados continuam salvos na sua conta.', 'Sair', function () {
+              if (sb) sb.auth.signOut(); else mostrarLogin();
+            });
+            break;
+          case 'modal-fechar': fecharModal(); break;
+          case 'modal-fundo': if (ev && ev.target === el) fecharModal(); break;
+        }
+      }
+
+      function closeMenus() {
+        document.querySelectorAll('.menu-op').forEach(function (m) { m.hidden = true; });
+      }
+
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-act]');
+        if (!t) { if (!e.target.closest('.more')) closeMenus(); return; }
+        if (t.dataset.act !== 'pac-menu' && !t.closest('.more')) closeMenus();
+        if (t.tagName === 'A' && t.target === '_blank') return;
+        if (t.tagName === 'A') return;
+        e.preventDefault();
+        if (t.closest('aside')) t.blur();
+        act(t.dataset.act, t, e);
+        if (MUTACOES.indexOf(t.dataset.act) >= 0) salvar();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('dia-sec')) {
+          e.preventDefault(); e.target.click();
+        }
+      });
+
+
+      /* ====== login ====== */
+      var modo = 'entrar';
+      var ABAS = ['entrar', 'criar'];
+
+      function setMsg(t, erro) { var m = $('a-msg'); m.className = 'msg' + (erro ? ' erro' : ''); m.textContent = t || ''; }
+
+      function setModo(m) {
+        modo = m;
+        var cartao = document.querySelector('.auth-card');
+        if (cartao) { cartao.classList.remove('troca'); void cartao.offsetWidth; cartao.classList.add('troca'); }
+        var entrar = m === 'entrar', criar = m === 'criar', esqueci = m === 'esqueci', nova = m === 'nova';
+        document.querySelectorAll('#auth-abas button').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.aba === m));
+        });
+        $('auth-abas').hidden = (esqueci || nova);
+        $('campo-nome').hidden = !criar;
+        $('campo-termo').hidden = !criar;
+        $('campo-nasc').hidden = !criar;
+        $('campo-tel').hidden = !criar;
+        $('campo-area').hidden = !criar;
+        $('campo-conf').hidden = !(criar || nova);
+        $('campo-senha').hidden = esqueci;
+        $('campo-senha').classList.toggle('login-senha', entrar);
+        $('a-ver').innerHTML = entrar ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>' : 'Mostrar senha';
+        $('a-ver').setAttribute('aria-label', 'Mostrar senha');
+        $('a-ver').title = 'Mostrar senha';
+        $('a-esqueci').hidden = (criar || esqueci || nova);
+        $('a-email').parentNode.hidden = (nova);
+        $('a-senha').setAttribute('autocomplete', criar || nova ? 'new-password' : 'current-password');
+        $('auth-titulo').textContent = entrar ? 'Entrar' : criar ? 'Criar conta' : esqueci ? 'Recuperar senha' : 'Escolha sua nova senha';
+        $('auth-sub').textContent = entrar ? 'Use seu e-mail e sua senha para acessar seus pacientes.' :
+          criar ? 'Cadastre seu e-mail e uma senha. Você vai receber um e-mail para confirmar.' :
+            esqueci ? 'Digite seu e-mail. Enviaremos um link para você criar uma nova senha.' :
+              'Digite a nova senha duas vezes.';
+        $('a-enviar').textContent = entrar ? 'Entrar' : criar ? 'Criar conta' : esqueci ? 'Enviar link' : 'Salvar nova senha';
+        setMsg('');
+      }
+
+      function traduzirErro(e) {
+        var m = (e && e.message) || '';
+        if (/Invalid login/i.test(m)) return 'E-mail ou senha incorretos.';
+        if (/Email not confirmed/i.test(m)) return 'Confirme seu e-mail antes de entrar. Verifique a caixa de entrada e o spam.';
+        if (/already registered|already been registered/i.test(m)) return 'Este e-mail já tem uma conta. Use "Entrar".';
+        if (/rate limit|too many|security purposes/i.test(m)) return 'Muitas tentativas. Aguarde alguns minutos e tente de novo.';
+        if (/Password should be/i.test(m)) return 'A senha precisa ter pelo menos 8 caracteres.';
+        if (/network|fetch/i.test(m)) return 'Sem conexão. Verifique a internet e tente de novo.';
+        return 'Não foi possível concluir. Tente de novo em instantes.';
+      }
+
+      function validaEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+      $('auth-abas').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-aba]'); if (b) setModo(b.dataset.aba);
+      });
+      $('a-esqueci').addEventListener('click', function () { setModo('esqueci'); });
+      $('a-ver').addEventListener('click', function () {
+        var campos = [$('a-senha'), $('a-conf')];
+        var mostrar = $('a-senha').type === 'password';
+        campos.forEach(function (c) { c.type = mostrar ? 'text' : 'password'; });
+        var login = modo === 'entrar';
+        this.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+        this.title = mostrar ? 'Ocultar senha' : 'Mostrar senha';
+        this.innerHTML = login ? (mostrar ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>') : (mostrar ? 'Ocultar senha' : 'Mostrar senha');
+      });
+
+      $('auth-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!sb) { setMsg('Conexão não configurada. Peça ajuda para concluir a instalação.', true); return; }
+        var email = $('a-email').value.trim(), senha = $('a-senha').value, conf = $('a-conf').value;
+        var btn = $('a-enviar'); btn.disabled = true;
+
+        function fim() { btn.disabled = false; }
+
+        if (modo === 'entrar') {
+          if (!validaEmail(email)) { setMsg('Digite um e-mail válido.', true); fim(); return; }
+          if (!senha) { setMsg('Digite sua senha.', true); fim(); return; }
+          sb.auth.signInWithPassword({ email: email, password: senha }).then(function (r) {
+            fim();
+            if (r.error) setMsg(traduzirErro(r.error), true);
+          });
+        }
+        else if (modo === 'criar') {
+          var nome = $('a-nome').value.trim();
+          if (!nome) { setMsg('Digite seu nome completo.', true); fim(); return; }
+          if (!$('a-nasc').value) { setMsg('Informe sua data de nascimento.', true); fim(); return; }
+          if ((Date.now() - new Date($('a-nasc').value).getTime()) / (365.25 * 86400000) < 18) { setMsg('Este cadastro é para pessoas com 18 anos ou mais.', true); fim(); return; }
+          if (digits($('a-tel').value).length < 10) { setMsg('Informe um telefone com DDD.', true); fim(); return; }
+          if (!$('a-area').value.trim()) { setMsg('Informe sua profissão ou área de atuação.', true); fim(); return; }
+          if (!validaEmail(email)) { setMsg('Digite um e-mail válido.', true); fim(); return; }
+          if (senha.length < 8) { setMsg('A senha precisa ter pelo menos 8 caracteres.', true); fim(); return; }
+          if (senha !== conf) { setMsg('As senhas não são iguais.', true); fim(); return; }
+          if (!$('a-termo').checked) { setMsg('Confirme a política de privacidade para continuar.', true); fim(); return; }
+          sb.auth.signUp({ email: email, password: senha, options: { data: { nome: nome, nascimento: $('a-nasc').value, telefone: digits($('a-tel').value), area: $('a-area').value.trim() }, emailRedirectTo: location.href.split('#')[0] } }).then(function (r) {
+            fim();
+            if (r.error) { setMsg(traduzirErro(r.error), true); return; }
+            setMsg('Conta criada. Enviamos um e-mail para confirmar. Depois da confirmação, use "Entrar".');
+            setModo('entrar');
+          });
+        }
+        else if (modo === 'esqueci') {
+          if (!validaEmail(email)) { setMsg('Digite um e-mail válido.', true); fim(); return; }
+          sb.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] }).then(function (r) {
+            fim();
+            if (r.error) { setMsg(traduzirErro(r.error), true); return; }
+            setMsg('Se este e-mail estiver cadastrado, você receberá o link em instantes. Verifique o spam.');
+          });
+        }
+        else if (modo === 'nova') {
+          if (senha.length < 8) { setMsg('A senha precisa ter pelo menos 8 caracteres.', true); fim(); return; }
+          if (senha !== conf) { setMsg('As senhas não são iguais.', true); fim(); return; }
+          sb.auth.updateUser({ password: senha }).then(function (r) {
+            fim();
+            if (r.error) { setMsg(traduzirErro(r.error), true); return; }
+            setMsg('Senha alterada com sucesso.');
+            setModo('entrar');
+          });
+        }
+      });
+
+      function mostrarLogin() {
+        $('app').hidden = true;
+        $('auth').hidden = false;
+        setModo('entrar');
+      }
+
+      function entrarNoApp(user) {
+        uid = user.id;
+        emailAtual = user.email || '';
+        $('auth').hidden = true;
+        $('app').hidden = false;
+        metaUsuario = user.user_metadata || {};
+        carregarDados().then(function () {
+          renderTudo();
+          go('inicio');
+          ouvirOutrosAparelhos();
+          reiniciarOcioso();
+        });
+      }
+
+      /* ====== saída automática por inatividade ====== */
+      var ociosoTimer = null;
+      function reiniciarOcioso() {
+        clearTimeout(ociosoTimer);
+        if (!uid) return;
+        ociosoTimer = setTimeout(function () {
+          toast('Sessão encerrada por inatividade. Entre de novo para continuar.');
+          if (sb) sb.auth.signOut();
+        }, 30 * 60 * 1000);
+      }
+      ['click', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, reiniciarOcioso, { passive: true }); });
+
+      /* ====== ilha: encolhe suavemente ao rolar para baixo, volta ao rolar para cima ====== */
+      (function () {
+        var ilha = document.querySelector('.ilha');
+        var atual = 0, alvo = 0, ultimo = 0, rodando = false;
+        function aplicar() { ilha.style.setProperty('--p', atual.toFixed(3)); }
+        function passo() {
+          var dif = alvo - atual;
+          if (Math.abs(dif) < 0.01) { atual = alvo; aplicar(); rodando = false; return; }
+          atual += dif * 0.18;
+          aplicar();
+          requestAnimationFrame(passo);
+        }
+        window.addEventListener('scroll', function () {
+          var y = Math.max(0, window.scrollY);
+          if (y < 40) alvo = 0;
+          else if (y > ultimo + 3) alvo = 1;
+          else if (y < ultimo - 3) alvo = 0;
+          ultimo = y;
+          if (!rodando && Math.abs(alvo - atual) > 0.001) { rodando = true; requestAnimationFrame(passo); }
+        }, { passive: true });
+      })();
+
+      /* ====== inicialização ====== */
+      function entrarDemo() {
+        uid = null; emailAtual = '';
+        aplicarEstado(exemplos());
+        $('auth').hidden = true; $('app').hidden = false;
+        renderTudo(); go('inicio');
+      }
+      var atalhoTeste = $('atalho-teste');
+      if (atalhoTeste) {
+        atalhoTeste.addEventListener('click', entrarDemo);
+        atalhoTeste.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); entrarDemo(); }
+        });
+      }
+
+      if (!CONFIG_OK) {
+        $('auth').hidden = false;
+        $('demo-area').hidden = true;
+        setMsg('Banco de dados ainda não configurado. Peça ajuda para concluir a instalação.', true);
+      } else if (!window.supabase) {
+        $('auth').hidden = false;
+        setMsg('Não foi possível carregar o sistema de login. Verifique a internet.', true);
+      } else {
+        sb = window.supabase.createClient(CONFIG.url, CONFIG.anon, { auth: { persistSession: true, autoRefreshToken: true } });
+        sb.auth.onAuthStateChange(function (evento, sessao) {
+          if (evento === 'PASSWORD_RECOVERY') {
+            $('auth').hidden = false; $('app').hidden = true;
+            setModo('nova');
+            return;
+          }
+          if (sessao && sessao.user) {
+            if (!uid) entrarNoApp(sessao.user);
+          } else if (evento === 'SIGNED_OUT') {
+            uid = null;
+            if (canal) { sb.removeChannel(canal); canal = null; }
+            mostrarLogin();
+          }
+        });
+        sb.auth.getSession().then(function (r) {
+          if (!(r.data && r.data.session)) mostrarLogin();
+        });
+      }
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
+    }
+  </script>
 </body>
+
 </html>
