@@ -43,6 +43,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
+html.escuro{background:#262624;color-scheme:dark}
 body{background:var(--branco);color:var(--texto);font-family:var(--fonte-texto);font-size:15px;line-height:1.5;min-height:100vh;padding-top:env(safe-area-inset-top,0px)}
 h1{font-family:var(--fonte-titulo);font-size:30px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;color:var(--texto)}
 h2{font-family:var(--fonte-titulo);font-size:18px;font-weight:600;margin:0 0 12px}
@@ -206,6 +207,7 @@ body.escuro .modal-fundo{background:rgba(0,0,0,.5)}
 .auth-marca{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .auth-marca strong{font-family:var(--fonte-titulo);font-size:26px;font-weight:600}
 .marca{width:16px;height:16px;border-radius:50%;background:var(--verde);border:2px solid var(--dourado);display:inline-block;flex:none}
+#atalho-teste{cursor:pointer}#atalho-teste:focus-visible{outline:2px solid var(--dourado);outline-offset:4px}
 .auth h2{font-size:22px;margin:0 0 4px}
 .aceite{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:0 0 14px}
 .aceite input{margin-top:4px;width:18px;height:18px;accent-color:var(--verde-forte)}
@@ -301,7 +303,7 @@ aside{display:none}
 <!-- ============ LOGIN ============ -->
 <div id="auth" class="auth" hidden>
   <div class="auth-card">
-    <div class="auth-marca"><span class="marca"></span><strong>Consultório</strong></div>
+    <div class="auth-marca"><span class="marca" id="atalho-teste" role="button" tabindex="0" aria-label="Entrar no modo de teste" title="Entrar no modo de teste"></span><strong>Consultório</strong></div>
 
     <h2 id="auth-titulo">Entrar</h2>
     <p class="sub" id="auth-sub">Use seu e-mail e sua senha para acessar seus pacientes.</p>
@@ -693,6 +695,7 @@ aside{display:none}
   /* ====== modo escuro (por aparelho) ====== */
   function aplicarTema(escuro){
     document.body.classList.toggle('escuro',escuro);
+    document.documentElement.classList.toggle('escuro',escuro);
     $('tema-switch').checked=escuro;
 
     /* Mantém as barras do celular combinando com o tema do aplicativo. */
@@ -1437,8 +1440,13 @@ aside{display:none}
     $('auth').hidden=true;$('app').hidden=false;
     renderTudo();go('inicio');
   }
-  var botaoDemo=$('btn-demo');
-  if(botaoDemo)botaoDemo.addEventListener('click',entrarDemo);
+  var atalhoTeste=$('atalho-teste');
+  if(atalhoTeste){
+    atalhoTeste.addEventListener('click',entrarDemo);
+    atalhoTeste.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();entrarDemo();}
+    });
+  }
 
   if(!CONFIG_OK){
     $('auth').hidden=false;
