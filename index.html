@@ -58,13 +58,16 @@
     }
 
     html {
-      background: var(--branco);
+      background: #FFFFFF;
       color-scheme: light
     }
 
     html.escuro {
       background: #262624;
       color-scheme: dark
+    }
+    html.escuro body {
+      background: #262624
     }
 
     body {
@@ -2069,6 +2072,13 @@
           );
         } catch (e) { }
       }
+
+      $('tema-switch').addEventListener('change', function () {
+        aplicarTema(this.checked);
+      });
+      try {
+        aplicarTema(localStorage.getItem('consultorio-tema') === 'escuro');
+      } catch (e) { aplicarTema(false); }
 
       /* ====== navegação ====== */
       function go(v, semPilha) {
